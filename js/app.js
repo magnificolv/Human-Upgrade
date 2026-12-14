@@ -81,6 +81,7 @@
   let currentCat = null;
   let currentItemIdx = -1;
   let lastOpenedCard = null;
+  let constellationToken = 0;
   const activePractices = loadActivePractices();
 
   function practiceId(catKey, idx) {
@@ -120,9 +121,39 @@
     });
   }
 
-  function iconMarkup(item) {
+  function iconMarkup(item, size = 42) {
+    if (item.iconImg) {
+      return `<img class="bubble-icon-img" src="${item.iconImg}" alt="${item.title}" width="${size}" height="${size}" loading="eager" decoding="async">`;
+    }
     if (item.iconKey && PRACTICE_SVGS[item.iconKey]) return PRACTICE_SVGS[item.iconKey];
-    return `<span style="font-size:1.1rem">${item.icon || '✦'}</span>`;
+    return `<span style="font-size:1.35rem">${item.icon || '✦'}</span>`;
+  }
+
+  function triggerTitleLineDraw() {
+    const line = document.getElementById('catHairline');
+    if (!line) return;
+    line.classList.remove('drawing');
+    void line.offsetWidth;
+    line.classList.add('drawing');
+  }
+
+  function revealBubblesWithFloat() {
+    const token = ++constellationToken;
+    const nodes = document.querySelectorAll('#subGrid .sub-card');
+    nodes.forEach((n) => {
+      n.classList.remove('floating', 'in');
+      void n.offsetWidth;
+      n.classList.add('in');
+    });
+    const maxFinishMs = 1750;
+    setTimeout(() => {
+      if (token !== constellationToken) return;
+      nodes.forEach((n) => {
+        if (!n.classList.contains('in')) return;
+        n.classList.remove('in');
+        n.classList.add('floating');
+      });
+    }, maxFinishMs);
   }
 
   // ── Build Home Gallery Cards ──
@@ -220,7 +251,8 @@
 
     const count = cat.items.length;
     const isDesktop = window.innerWidth > 820;
-    const radius = isDesktop ? Math.min(window.innerHeight * 0.295, window.innerWidth * 0.245, 272) : 0;
+    const radius = isDesktop ? Math.min(window.innerHeight * 0.32, window.innerWidth * 0.255, 290) : 0;
+    const bubbleSizes = [128, 122, 134, 126, 130, 124];
 
     cat.items.forEach((item, i) => {
       const btn = document.createElement('button');
@@ -236,17 +268,20 @@
         const by = Math.sin(angle) * radius;
         btn.style.setProperty('--bx', `${bx.toFixed(1)}px`);
         btn.style.setProperty('--by', `${by.toFixed(1)}px`);
+        btn.style.setProperty('--bubble-size', `${bubbleSizes[i % bubbleSizes.length]}px`);
         btn.dataset.angle = String(angle);
       }
 
-      btn.style.setProperty('--reveal-delay', `${0.06 + i * 0.065}s`);
+      btn.style.setProperty('--reveal-delay', `${0.10 + i * 0.11}s`);
+      btn.style.setProperty('--float-dur', `${(5.2 + (i % 3) * 1.1).toFixed(1)}s`);
+      btn.style.setProperty('--float-delay', `${(i * 0.45).toFixed(2)}s`);
+      btn.style.setProperty('--float-x', `${(i % 2 === 0 ? 4 : -4)}px`);
+      btn.style.setProperty('--float-y', `${(-6 - (i % 3) * 2)}px`);
 
       btn.innerHTML = `
-        <span class="sub-icon-badge">${iconMarkup(item)}</span>
-        <span class="sub-meta">
-          <div class="sub-title">${item.title}</div>
-          <div class="sub-status">${isActive ? '✦ Aktīvā prakse' : 'Atvērt detaļas'}</div>
-        </span>
+        ${iconMarkup(item, 42)}
+        <div class="sub-title">${item.title}</div>
+        ${isActive ? '<span class="bubble-star-badge" title="Aktīvā prakse">✦</span>' : ''}
       `;
 
       btn.addEventListener('pointerenter', () => pointOrbitBeam(i));
@@ -266,7 +301,7 @@
   function layoutOrbitNodes() {
     if (!currentCat || window.innerWidth <= 820) return;
     const nodes = document.querySelectorAll('#subGrid .sub-card');
-    const radius = Math.min(window.innerHeight * 0.295, window.innerWidth * 0.245, 272);
+    const radius = Math.min(window.innerHeight * 0.32, window.innerWidth * 0.255, 290);
     nodes.forEach((node, i) => {
       const angle = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
       node.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
@@ -346,12 +381,20 @@
     btn.classList.toggle('active', isActive);
     label.textContent = isActive ? 'Aktīva Tava prakse (noņemt)' : 'Atzīmēt kā manu praksi';
 
-    // Update node card badge & status text
+    // Update circular bubble active badge
     const card = document.querySelector(`#subGrid .sub-card[data-idx="${currentItemIdx}"]`);
     if (card) {
       card.classList.toggle('completed', isActive);
-      const st = card.querySelector('.sub-status');
-      if (st) st.textContent = isActive ? '✦ Aktīvā prakse' : 'Atvērt detaļas';
+      let badge = card.querySelector('.bubble-star-badge');
+      if (isActive && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'bubble-star-badge';
+        badge.title = 'Aktīvā prakse';
+        badge.textContent = '✦';
+        card.appendChild(badge);
+      } else if (!isActive && badge) {
+        badge.remove();
+      }
     }
   }
 
@@ -409,7 +452,7 @@
     clone.innerHTML = `<img src="${cat.image}" alt="${cat.name}">`;
     document.body.appendChild(clone);
 
-    const scale = Math.max(vw / rect.width, vh / rect.height) * 1.04;
+    const scale = Math.max(vw / rect.width, vh / rect.height) * 0.55;
     const endX = vw / 2 - (rect.left + rect.width / 2);
     const endY = vh / 2 - (rect.top + rect.height / 2);
 
@@ -433,28 +476,24 @@
     clone.offsetHeight; // force layout
 
     backdrop.classList.add('active');
-    clone.style.transition = 'transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.5s ease';
+    clone.style.transition = 'transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.45s ease, opacity 0.46s ease';
     requestAnimationFrame(() => {
+      catScreen.classList.add('visible');
       clone.style.transform = `translate(${endX}px, ${endY}px) scale(${scale})`;
       clone.style.borderRadius = '0px';
-    });
-
-    setTimeout(() => {
-      catScreen.classList.add('visible');
+      clone.style.opacity = '0';
       ambientDust.classList.remove('zooming');
       ambientDust.classList.add('settled');
-
-      requestAnimationFrame(() => {
-        document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.add('in'));
-      });
-    }, 340);
+      triggerTitleLineDraw();
+      revealBubblesWithFloat();
+    });
 
     setTimeout(() => {
       clone.remove();
       backdrop.remove();
       document.getElementById('home').classList.add('off');
       isAnimating = false;
-    }, 840);
+    }, 620);
   }
 
   // ── DIRECT PILLAR-TO-PILLAR GLIDE (~420ms) ──
@@ -472,7 +511,7 @@
     const bgFixed = document.getElementById('catBgFixed');
     bgFixed.style.opacity = '0.25';
 
-    document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.remove('in'));
+    document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.remove('in', 'floating'));
 
     setTimeout(() => {
       const card = document.querySelector(`.card[data-key="${cat.key}"]`);
@@ -486,7 +525,8 @@
       spawnCatParticles();
       bgFixed.style.opacity = '1';
       requestAnimationFrame(() => {
-        document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.add('in'));
+        triggerTitleLineDraw();
+        revealBubblesWithFloat();
       });
       isAnimating = false;
     }, 240);
