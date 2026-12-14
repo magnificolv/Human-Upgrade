@@ -1,1144 +1,1168 @@
-/* ═══════════════════════════════════════════
-   Human Upgrade — css/style.css
-   ═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   Human Upgrade V2 — 2026 Editorial Dark-Luxury Design System
+   ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --gold:  #c8a96e;
-  --gold2: #e8d5a3;
-  --bg:    #06060c;
+  --bg: #05060a;
+  --surface: rgba(8, 10, 18, 0.84);
+  --surface-strong: rgba(8, 10, 18, 0.92);
+  --border: rgba(255, 255, 255, 0.13);
+  --gold: #d6b676;
+  --gold-soft: rgba(214, 182, 118, 0.35);
+  --text: #f7f4ec;
+  --text-muted: rgba(247, 244, 236, 0.68);
+  --cat-accent: #d6b676;
+  --cat-rgb: 214, 182, 118;
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-body {
+html, body {
+  width: 100%;
+  height: 100%;
   background: var(--bg);
-  color: #fff;
-  font-family: 'Jost', sans-serif;
-  font-weight: 300;
-  min-height: 100vh;
-  overflow-x: hidden;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
 }
 
-/* ══════════════════════════════════════════
-   LOADING SCREEN — elegant preloader
-   ══════════════════════════════════════════ */
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ── Preloader ── */
 .loader-screen {
   position: fixed;
   inset: 0;
-  z-index: 99999;
-  background: var(--bg);
+  z-index: 200;
+  background: #05060a;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 1s ease, visibility 0s linear 1s;
+  transition: opacity 0.65s var(--ease-lux), visibility 0.65s;
 }
+
 .loader-screen.fade-out {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .loader-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 18px;
 }
 
-/* Pulsing ring */
 .loader-ring {
-  width: 80px;
-  height: 80px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  position: relative;
+  border: 1px solid rgba(214, 182, 118, 0.25);
+  border-top-color: var(--gold);
+  animation: spin 1.3s linear infinite;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.loader-ring::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  border-top-color: var(--gold);
-  border-right-color: rgba(200,169,110,0.3);
-  animation: loaderSpin 2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-}
-.loader-ring::after {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  border-bottom-color: var(--gold2);
-  border-left-color: rgba(232,213,163,0.2);
-  animation: loaderSpin 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite reverse;
-}
 
 .loader-ring-inner {
-  width: 8px;
-  height: 8px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: var(--gold);
-  animation: loaderPulse 2s ease-in-out infinite;
-  box-shadow: 0 0 15px rgba(200,169,110,0.4), 0 0 40px rgba(200,169,110,0.15);
-}
-
-@keyframes loaderSpin {
-  0%   { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-@keyframes loaderPulse {
-  0%, 100% { opacity: 0.4; transform: scale(0.8); }
-  50%      { opacity: 1;   transform: scale(1.2); }
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-color: rgba(214, 182, 118, 0.6);
+  animation: spin 1.9s linear infinite reverse;
 }
 
 .loader-text {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
+
 .loader-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-style: italic;
-  font-size: 1.6rem;
-  color: var(--gold2);
-  letter-spacing: 3px;
-  opacity: 0.8;
-  animation: loaderTextFade 3s ease-in-out infinite;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text);
 }
+
 .loader-sub {
-  font-family: 'Inter', sans-serif;
-  font-weight: 300;
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: rgba(255,255,255,0.25);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
-@keyframes loaderTextFade {
-  0%, 100% { opacity: 0.5; }
-  50%      { opacity: 0.9; }
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-/* ── GLSL SHADER CANVAS — flowing fluid + touch ripples (GPU-rendered) ── */
+/* ── Ambient Shader & Dust ── */
 .shader-canvas {
   position: fixed;
   inset: 0;
-  z-index: 1; /* below screens but above body bg */
+  z-index: 1;
   pointer-events: none;
-  will-change: contents;
-  contain: strict;
 }
 
-/* ── PERSISTENT AMBIENT DUST — global overlay, never stops ── */
 .ambient-dust {
   position: fixed;
   inset: 0;
-  z-index: 9999; /* above everything */
+  z-index: 2;
   pointer-events: none;
   overflow: hidden;
-  transition: transform 1.5s ease;
-  transform-origin: center center;
-  will-change: transform;
-  transform: translateZ(0);
-  /* Containment: this layer is completely isolated from layout/paint of everything below */
-  contain: strict;
-}
-/* Parallax: during portal zoom, dust layer scales up slightly — depth illusion */
-.ambient-dust.zooming {
-  transform: scale(1.25);
-  transition: transform 1.8s cubic-bezier(0.4, 0, 0.12, 1);
-}
-/* Settle back when on category screen */
-.ambient-dust.settled {
-  transform: scale(1.08);
-  transition: transform 2s ease;
+  transition: transform 0.9s var(--ease-lux), opacity 0.6s ease;
 }
 
-.ambient-dust .ad {
+.ambient-dust.zooming { transform: scale(1.16); }
+.ambient-dust.settled { transform: scale(1.06); }
+
+.ad {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  animation: ambientFloat linear infinite;
-  will-change: transform, opacity;
-  transform: translateZ(0);
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  animation: dustFloat linear infinite;
 }
-.ambient-dust .ad-gold {
-  background: rgba(200,169,110,0.3);
+.ad-gold {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(214, 182, 118, 0.55);
 }
-.ambient-dust .ad-dim {
-  background: rgba(255,255,255,0.12);
+.ad-dim { background: rgba(255, 255, 255, 0.25); }
+
+@keyframes dustFloat {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  18% { opacity: var(--ad-peak, 0.45); }
+  82% { opacity: var(--ad-peak, 0.45); }
+  100% { transform: translate3d(var(--ad-drift, 20px), -110vh, 0); opacity: 0; }
 }
 
-@keyframes ambientFloat {
-  0% {
-    transform: translateY(0) translateX(0);
-    opacity: 0;
-  }
-  5% { opacity: var(--ad-peak, 0.7); }
-  90% { opacity: var(--ad-peak, 0.7); }
-  100% {
-    transform: translateY(calc(-110vh)) translateX(var(--ad-drift, 0px));
-    opacity: 0;
-  }
+/* ── Top Utility Chrome ── */
+.top-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(16px, 3vw, 40px);
+  pointer-events: none;
 }
 
-/* Subtle film-grain noise */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none; z-index: 0; opacity: 0.55;
+.brand-chip, .top-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* ── SCREENS ── */
-.screen { position: relative; z-index: 1; }
-.screen.off { display: none; }
+.brand-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--text-muted);
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-lux);
+}
+.brand-chip:hover {
+  border-color: var(--gold-soft);
+  color: var(--text);
+}
+.brand-star {
+  color: var(--gold);
+  font-size: 0.8rem;
+}
 
-/* ── HOME ── */
+.progress-pill, .sound-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  transition: all 0.3s var(--ease-lux);
+}
+
+.progress-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.sound-btn {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+.sound-btn:hover, .progress-pill:hover {
+  border-color: var(--gold-soft);
+}
+.sound-btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(214, 182, 118, 0.25);
+}
+
+/* ── Screens Base ── */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+}
+
+/* ── HOME GALLERY ── */
+#home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(58px, 7.5vh, 80px) clamp(18px, 3vw, 48px) clamp(16px, 2.5vh, 28px);
+  transition: opacity 0.45s var(--ease-lux), transform 0.55s var(--ease-lux);
+}
+
+#home.off {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .home-wrap {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  padding: 2.5rem 1.5rem 3rem;
-  gap: 2.2rem;
+  width: 100%;
+  max-width: 1240px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 2vh, 22px);
+  transition: opacity 0.4s var(--ease-lux), transform 0.45s var(--ease-lux);
+}
+
+.home-wrap.fading-out {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.home-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .eyebrow {
-  font-family: 'Inter', sans-serif;
-  font-weight: 300; font-size: 10px;
-  letter-spacing: 6px;
-  color: var(--gold); opacity: 0.7;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: clamp(6px, 1vh, 10px);
 }
 
 .hero-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-weight: 300;
-  font-size: clamp(2.6rem, 8vw, 4.2rem);
-  line-height: 1.08; text-align: center;
-  color: #f0ead8; letter-spacing: -0.5px;
+  font-optical-sizing: auto;
+  font-size: clamp(2.1rem, 4.2vw, 3.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--text);
 }
-.hero-title em { font-style: italic; color: var(--gold2); }
 
-.hero-sub {
-  font-family: 'Inter', sans-serif;
-  font-size: 11px; letter-spacing: 3px;
-  color: rgba(255,255,255,0.22);
-  text-align: center;
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
 }
 
 .divider {
-  width: 40px; height: 1px;
+  width: 56px;
+  height: 1px;
+  margin-top: clamp(10px, 1.4vh, 16px);
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.5;
 }
 
-/* ── 2×2 CARD GRID ── */
+/* 4-Column Monolith Grid (fits 1440x900 & 1280x800 cleanly without scrolling) */
 .card-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  width: 100%; max-width: 420px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: min(510px, 58vh);
 }
 
 .card {
   position: relative;
-  border-radius: 18px; cursor: pointer;
-  overflow: hidden; aspect-ratio: 5/7;
-  border: 0.5px solid rgba(255,255,255,0.08);
-  transition: transform 0.4s cubic-bezier(.22,.68,0,1.15), box-shadow 0.35s ease;
-  animation: cardIn 0.7s ease backwards;
-  will-change: transform, opacity;
-  transform: translateZ(0);
-}
-/* Image cards: zoom to crop the built-in card border, keep artwork visible */
-.card.has-image .card-bg-img img {
-  transform: scale(1.28);
-  transform-origin: center 42%;
-}
-.card:nth-child(1) { animation-delay: 0.05s; }
-.card:nth-child(2) { animation-delay: 0.15s; }
-.card:nth-child(3) { animation-delay: 0.25s; }
-.card:nth-child(4) { animation-delay: 0.35s; }
-
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(28px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.card:hover { transform: translateY(-10px) scale(1.03); }
-.card:hover { box-shadow: 0 28px 70px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(200,169,110,0.3); }
-
-/* ── ANIMATED CARD TEXTURES ── */
-
-/* Shared texture layer */
-.card-texture {
-  position: absolute; inset: 0;
-  border-radius: 18px;
+  border-radius: 22px;
   overflow: hidden;
-  z-index: 0;
-}
-
-/* Animated gradient orbs */
-.card-texture::before,
-.card-texture::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(30px);
-  opacity: 0.6;
-  mix-blend-mode: screen;
-  will-change: transform, opacity;
-  transform: translateZ(0);
-}
-
-/* Shimmer sweep on every card */
-.card-shimmer {
-  position: absolute; inset: 0; z-index: 1;
-  border-radius: 18px; overflow: hidden;
-  pointer-events: none;
-}
-.card-shimmer::before {
-  content: '';
-  position: absolute;
-  top: -50%; left: -50%;
-  width: 200%; height: 200%;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(255,255,255,0.03) 45%,
-    rgba(255,255,255,0.07) 50%,
-    rgba(255,255,255,0.03) 55%,
-    transparent 60%
-  );
-  animation: shimmer 6s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #080a12;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-lux), border-color 0.35s ease, box-shadow 0.45s var(--ease-lux), opacity 0.35s ease;
   will-change: transform;
-  transform: translateZ(0);
-}
-@keyframes shimmer {
-  0%, 100% { transform: translateX(-30%) translateY(-30%) rotate(25deg); }
-  50%      { transform: translateX(30%) translateY(30%) rotate(25deg); }
 }
 
-/* ── SPIRITUAL — deep blue aurora ── */
-.card[data-key="spiritual"] .card-texture {
-  background: radial-gradient(ellipse at 30% 80%, #0a1628 0%, #0d1428 50%, #060d1e 100%);
+.card:hover {
+  border-color: rgba(var(--card-rgb, 214, 182, 118), 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(var(--card-rgb, 214, 182, 118), 0.2);
 }
-.card[data-key="spiritual"] .card-texture::before {
-  width: 120%; height: 60%;
-  top: -10%; left: -20%;
-  background: radial-gradient(ellipse, rgba(30,80,180,0.35), rgba(20,50,120,0.15), transparent);
-  animation: auroraFloat1 8s ease-in-out infinite alternate;
-}
-.card[data-key="spiritual"] .card-texture::after {
-  width: 80%; height: 50%;
-  bottom: -5%; right: -15%;
-  background: radial-gradient(ellipse, rgba(100,160,255,0.2), rgba(200,169,110,0.1), transparent);
-  animation: auroraFloat2 10s ease-in-out infinite alternate;
-}
-
-@keyframes auroraFloat1 {
-  0%   { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  100% { transform: translate(15%, 10%) scale(1.2); opacity: 0.7; }
-}
-@keyframes auroraFloat2 {
-  0%   { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  100% { transform: translate(-10%, -8%) scale(1.15); opacity: 0.6; }
-}
-
-/* ── EMOTIONAL — purple nebula ── */
-.card[data-key="emotional"] .card-texture {
-  background: radial-gradient(ellipse at 60% 30%, #1e0a35 0%, #1a0a2e 50%, #0f0618 100%);
-}
-.card[data-key="emotional"] .card-texture::before {
-  width: 100%; height: 70%;
-  top: 10%; left: -10%;
-  background: radial-gradient(ellipse, rgba(140,50,200,0.3), rgba(80,20,140,0.15), transparent);
-  animation: nebulaSwirl1 9s ease-in-out infinite alternate;
-}
-.card[data-key="emotional"] .card-texture::after {
-  width: 90%; height: 60%;
-  bottom: -10%; right: -5%;
-  background: radial-gradient(ellipse, rgba(200,100,255,0.15), rgba(200,169,110,0.08), transparent);
-  animation: nebulaSwirl2 11s ease-in-out infinite alternate;
-}
-
-@keyframes nebulaSwirl1 {
-  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.5; }
-  100% { transform: translate(10%, -5%) rotate(15deg) scale(1.1); opacity: 0.7; }
-}
-@keyframes nebulaSwirl2 {
-  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.35; }
-  100% { transform: translate(-8%, 8%) rotate(-10deg) scale(1.2); opacity: 0.55; }
-}
-
-/* ── INTELLECTUAL — emerald mesh ── */
-.card[data-key="intellectual"] .card-texture {
-  background: radial-gradient(ellipse at 40% 70%, #071a0f 0%, #0a1e12 50%, #040f08 100%);
-}
-.card[data-key="intellectual"] .card-texture::before {
-  width: 110%; height: 55%;
-  top: 5%; left: -15%;
-  background: radial-gradient(ellipse, rgba(30,160,80,0.25), rgba(15,100,50,0.12), transparent);
-  animation: meshPulse1 7s ease-in-out infinite alternate;
-}
-.card[data-key="intellectual"] .card-texture::after {
-  width: 85%; height: 65%;
-  bottom: -5%; right: -10%;
-  background: radial-gradient(ellipse, rgba(80,200,120,0.15), rgba(200,169,110,0.08), transparent);
-  animation: meshPulse2 9s ease-in-out infinite alternate;
-}
-
-@keyframes meshPulse1 {
-  0%   { transform: translate(0, 0) scale(1); opacity: 0.45; }
-  100% { transform: translate(8%, 12%) scale(1.15); opacity: 0.65; }
-}
-@keyframes meshPulse2 {
-  0%   { transform: translate(0, 0) scale(1); opacity: 0.35; }
-  100% { transform: translate(-12%, -6%) scale(1.1); opacity: 0.5; }
-}
-
-/* ── PHYSICAL — crimson ember ── */
-.card[data-key="physical"] .card-texture {
-  background: radial-gradient(ellipse at 50% 50%, #1c0808 0%, #200a0a 50%, #120404 100%);
-}
-.card[data-key="physical"] .card-texture::before {
-  width: 100%; height: 60%;
-  top: 15%; left: -5%;
-  background: radial-gradient(ellipse, rgba(180,40,40,0.3), rgba(120,20,20,0.15), transparent);
-  animation: emberGlow1 8s ease-in-out infinite alternate;
-}
-.card[data-key="physical"] .card-texture::after {
-  width: 75%; height: 50%;
-  bottom: 0%; right: -8%;
-  background: radial-gradient(ellipse, rgba(255,100,60,0.15), rgba(200,169,110,0.1), transparent);
-  animation: emberGlow2 10s ease-in-out infinite alternate;
-}
-
-@keyframes emberGlow1 {
-  0%   { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  100% { transform: translate(-5%, -8%) scale(1.2); opacity: 0.7; }
-}
-@keyframes emberGlow2 {
-  0%   { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  100% { transform: translate(10%, 5%) scale(1.1); opacity: 0.6; }
-}
-
-/* ── FLOATING PARTICLES ── */
-.card-particles {
-  position: absolute; inset: 0;
-  z-index: 1; overflow: hidden;
-  border-radius: 18px;
-  pointer-events: none;
-  contain: strict;
-}
-.card-particles .p {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  animation: particleFloat linear infinite;
-  will-change: transform, opacity;
-  transform: translateZ(0);
-}
-
-@keyframes particleFloat {
-  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateY(-180px) translateX(20px) scale(0.3); opacity: 0; }
-}
-
-/* Gold accent particles */
-.card-particles .p-gold {
-  background: rgba(200,169,110,0.35);
-}
-
-/* Edge glow on hover per card theme */
-.card[data-key="spiritual"]:hover { box-shadow: 0 25px 60px rgba(20,60,150,0.4), 0 0 0 0.5px rgba(100,160,255,0.2); }
-.card[data-key="emotional"]:hover { box-shadow: 0 25px 60px rgba(80,20,120,0.4), 0 0 0 0.5px rgba(180,100,255,0.2); }
-.card[data-key="intellectual"]:hover { box-shadow: 0 25px 60px rgba(20,80,40,0.4), 0 0 0 0.5px rgba(80,200,120,0.2); }
-.card[data-key="physical"]:hover { box-shadow: 0 25px 60px rgba(120,20,20,0.4), 0 0 0 0.5px rgba(255,100,60,0.2); }
-
-/* inner inset border decoration — hidden on image cards for clean full-bleed look */
-.card::after {
-  content: ''; position: absolute;
-  top: 10px; left: 10px; right: 10px; bottom: 10px;
-  border-radius: 12px;
-  border: 0.5px solid rgba(255,255,255,0.06);
-  pointer-events: none;
-  z-index: 3;
-}
-.card.has-image::after {
-  display: none;
-}
-
-.card-inner {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column;
-  justify-content: space-between;
-  padding: 18px 16px 16px;
-  z-index: 2;
-}
-
-.card-label {
-  font-family: 'Inter', sans-serif;
-  font-weight: 300; font-size: 11px;
-  letter-spacing: 3.5px;
-  color: rgba(255,255,255,0.4);
-}
-
-.card-art {
-  flex: 1;
-  display: flex; align-items: center; justify-content: center;
-}
-
-/* SVG placeholder illustrations */
-.art-svg { width: 80%; max-width: 110px; opacity: 0.82; }
-
-/* ── FULL-BLEED IMAGE CARDS (poster style) ── */
-.card.has-image .card-texture { display: none; }
-/* Shimmer stays ON for image cards — gives that 3D holographic glow sweep */
 
 .card-bg-img {
-  position: absolute; inset: 0;
-  z-index: 0;
-  border-radius: 18px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
+
 .card-bg-img img {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center;
-  image-rendering: -webkit-optimize-contrast; /* sharper on WebKit */
-  transition: transform 0.6s cubic-bezier(.22,.68,0,1.15);
-  will-change: transform;
-  transform: translateZ(0);
-}
-.card.has-image:hover .card-bg-img img {
-  transform: scale(1.34);
+  object-position: center 44%;
+  transition: transform 0.8s var(--ease-lux), filter 0.5s ease;
+  filter: brightness(0.92) contrast(1.04);
 }
 
-/* Minimal gradient — only a soft vignette for depth, not for text */
-.card-bg-img::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 50%,
-    rgba(0,0,0,0.2) 100%
+.card:hover .card-bg-img img {
+  transform: scale(1.07);
+  filter: brightness(1.03) contrast(1.06);
+}
+
+.card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.13), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover .card-sheen { opacity: 1; }
+
+.card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 6, 10, 0.94) 0%,
+    rgba(5, 6, 10, 0.52) 34%,
+    rgba(5, 6, 10, 0.05) 64%,
+    rgba(5, 6, 10, 0.38) 100%
   );
-  z-index: 1;
+  pointer-events: none;
 }
 
-/* Hide the centered art area and footer on image cards — the image IS the card */
-.card.has-image .card-art { display: none; }
-.card.has-image .card-inner { display: none; }
+.card-top-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
 
-/* Non-image cards keep old style */
-.art-img {
-  width: 85%; max-width: 130px;
-  border-radius: 6px; object-fit: cover;
+.card-num {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(247, 244, 236, 0.72);
+}
+
+.card-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.card-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-dot.active {
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
 }
 
 .card-footer {
-  display: flex; align-items: flex-end; justify-content: space-between;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
 }
 
 .card-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400; font-size: 19px;
-  color: rgba(255,255,255,0.9); letter-spacing: 0.3px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.45rem, 2.0vw, 1.85rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.1;
 }
 
-.card-arrow {
-  width: 22px; height: 22px;
-  border: 0.5px solid rgba(255,255,255,0.2);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; color: rgba(255,255,255,0.35);
-  transition: border-color 0.2s, color 0.2s;
+.card-sub {
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(var(--card-rgb, 214, 182, 118), 0.92);
+}
+
+.card-cta {
+  margin-top: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.72;
+  transform: translateY(2px);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-lux), color 0.3s ease;
+}
+
+.card:hover .card-cta {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--text);
+}
+
+.hero-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: rgba(247, 244, 236, 0.55);
   flex-shrink: 0;
 }
-.card:hover .card-arrow { border-color: var(--gold); color: var(--gold); }
 
-/* ══════════════════════════════════════════
-   PORTAL DIVE TRANSITION
-   ══════════════════════════════════════════ */
+/* ── PORTAL CLONE OVERLAY ── */
+.zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 6, 10, 0.55);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.zoom-backdrop.active { opacity: 1; }
 
-/* Clone of the card that flies to fill viewport */
 .portal-clone {
   position: fixed;
-  z-index: 1000;
+  z-index: 9;
   overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
   pointer-events: none;
-  will-change: transform, border-radius, opacity;
   transform-origin: center center;
-  transform: translateZ(0);
-  border-radius: 18px;
 }
+
 .portal-clone img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center;
-  image-rendering: -webkit-optimize-contrast;
-}
-
-/* SVG/texture fallback inside clone */
-.portal-clone-bg {
-  position: absolute; inset: 0;
-}
-
-/* Full-viewport background image that replaces clone after animation */
-.portal-fullbg {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-}
-.portal-fullbg img {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-/* Light flash at the moment of expansion */
-.portal-flash {
-  position: fixed; inset: 0;
-  z-index: 1001;
-  background: radial-gradient(circle at var(--flash-x, 50%) var(--flash-y, 50%),
-    rgba(255,255,255,0.25) 0%, transparent 60%);
-  opacity: 0;
-  pointer-events: none;
-  animation: portalFlash 1s ease-out forwards;
-}
-@keyframes portalFlash {
-  0%   { opacity: 0; }
-  20%  { opacity: 0.8; }
-  100% { opacity: 0; }
-}
-
-/* Vignette that darkens after image fills screen */
-.portal-vignette {
-  position: fixed; inset: 0;
-  z-index: 1002;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(to top,
-    rgba(6,6,12,0.95) 0%,
-    rgba(6,6,12,0.6) 35%,
-    rgba(6,6,12,0.3) 60%,
-    rgba(6,6,12,0.15) 100%);
-  transition: opacity 0.6s ease;
-}
-.portal-vignette.active {
-  opacity: 1;
-}
-
-/* Floating dust particles during portal transition */
-.portal-dust {
-  position: fixed; inset: 0;
-  z-index: 1003;
-  overflow: hidden;
-  pointer-events: none;
-}
-.portal-dust .pd {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(200,169,110,0.5);
-  opacity: 0;
-  animation: dustFloat 2.5s ease-out forwards;
-  will-change: transform, opacity;
-  transform: translateZ(0);
-}
-@keyframes dustFloat {
-  0%   { transform: translateY(0) scale(0); opacity: 0; }
-  15%  { opacity: 0.8; transform: translateY(0) scale(1); }
-  100% { transform: translateY(-120px) scale(0.3); opacity: 0; }
-}
-
-/* Backdrop blur */
-.zoom-backdrop {
-  position: fixed; inset: 0; z-index: 999;
-  background: rgba(6,6,12,0);
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
-  transition: background 0.7s ease, backdrop-filter 0.7s ease, -webkit-backdrop-filter 0.7s ease;
-  pointer-events: none;
-  will-change: backdrop-filter, background;
-  transform: translateZ(0);
-}
-.zoom-backdrop.active {
-  background: rgba(6,6,12,0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* Home screen fade-out */
-.home-wrap {
-  will-change: opacity;
-  transform: translateZ(0);
-}
-.home-wrap.fading-out {
-  transition: opacity 0.6s ease;
-  opacity: 0;
-}
-/* Kill card particle animations during zoom to prevent jitter */
-.home-wrap.fading-out .card-particles .p {
-  animation-play-state: paused;
-  opacity: 0 !important;
-  transition: opacity 0.3s ease;
-}
-
-/* ══════════════════════════════════════════
-   CATEGORY SCREEN — OVERLAY ON PORTAL
-   ══════════════════════════════════════════ */
-
-/* catScreen is a fixed overlay that sits ON TOP of the portal clone.
-   No screen switching — just layering content over the zoomed image. */
+/* ── CATEGORY SANCTUARY SCREEN ── */
 #catScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 1010; /* above portal clone (1000), vignette (1002), dust (1003) */
-  overflow-y: auto;
-  pointer-events: none;
+  opacity: 0;
   visibility: hidden;
-  background-color: transparent; /* no black flash — bgFixed handles background */
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.48s var(--ease-lux), visibility 0.48s;
 }
+
 #catScreen.visible {
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-/* Fixed full-screen background image layer — stays in place when scrolling.
-   Must match portal clone's final frame exactly for seamless transition. */
 .cat-bg-fixed {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+  position: absolute;
+  inset: -3%;
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
-  will-change: opacity;
-  transform: translateZ(0);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.04);
+  transition: opacity 0.55s var(--ease-lux), transform 0.35s ease-out;
 }
 
-/* No gradient overlay — let the image shine through fully.
-   Text readability handled by text-shadow glow + glass sub-cards. */
+.cat-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(5, 6, 10, 0.14) 0%, rgba(5, 6, 10, 0.58) 54%, rgba(5, 6, 10, 0.90) 100%),
+    linear-gradient(125deg, rgba(5, 6, 10, 0.72) 0%, transparent 45%, rgba(5, 6, 10, 0.42) 100%);
+  pointer-events: none;
+}
 
-/* Hero section — over the background image, left-aligned on mobile.
-   Positioned near the top to stay above large artwork (brain, heart, feather). */
-.cat-hero {
-  position: relative;
-  z-index: 1;
-  min-height: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 4.5rem 2rem 1rem; /* top padding clears back button */
+.cat-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   overflow: hidden;
 }
 
-/* Hero bg — fully transparent, no overlay. Text sits bare on the background image. */
-.cat-hero-bg {
-  position: absolute; inset: 0; opacity: 0;
+.cp {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  animation: catFloat linear infinite;
+}
+.cp-gold {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(214, 182, 118, 0.65);
+}
+.cp-glow {
+  background: rgba(var(--cat-rgb), 0.85);
+  box-shadow: 0 0 12px rgba(var(--cat-rgb), 0.7);
+}
+
+@keyframes catFloat {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  16% { opacity: 0.6; }
+  84% { opacity: 0.45; }
+  100% { transform: translate3d(var(--cp-drift, 20px), -105vh, 0); opacity: 0; }
+}
+
+/* Header block on Category Screen */
+.cat-top {
+  position: relative;
+  z-index: 20;
+  padding: clamp(62px, 7.5vh, 80px) clamp(18px, 3vw, 44px) 0;
+  max-width: 340px;
   pointer-events: none;
 }
-.cat-hero-bg::after {
-  display: none;
-}
-
-/* Sub-grid area needs a solid dark bg since it's below the hero */
-/* (grid layout defined below in SUB-CARDS section) */
 
 .back-btn {
-  position: fixed; top: 1.2rem; left: 1.2rem;
-  z-index: 1020; /* above catScreen (1010) */
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 40px;
-  color: rgba(255,255,255,0.5);
-  font-family: 'Inter', sans-serif;
-  font-size: 11px; letter-spacing: 2.5px;
-  cursor: pointer; padding: 8px 18px;
-  opacity: 0;
-  transform: translateX(-20px);
-  transition: background 0.25s, color 0.25s, border-color 0.25s, opacity 0.5s ease, transform 0.5s ease;
-  backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-  text-shadow: 0 1px 4px rgba(0,0,0,0.7);
   pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--text);
+  margin-bottom: 18px;
+  transition: all 0.25s var(--ease-lux);
 }
-#catScreen.visible .back-btn {
-  opacity: 1;
-  transform: translateX(0);
-  transition-delay: 0s, 0s, 0.5s, 0.5s;
-}
-.back-btn:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25); }
 
-.cat-hero-text {
-  position: relative; z-index: 1;
+.back-btn:hover {
+  border-color: var(--cat-accent);
+  background: rgba(14, 18, 30, 0.92);
+  transform: translateX(-3px);
 }
 
 .cat-eyebrow {
-  font-family: 'Inter', sans-serif;
-  font-weight: 300; font-size: 10px;
-  letter-spacing: 5px;
-  /* NO text-transform — Latvian diacritics break with uppercase transform */
-  color: var(--gold); opacity: 0;
-  margin-bottom: 10px;
-  transform: translateY(20px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  text-shadow:
-    0 1px 3px rgba(0,0,0,0.9),
-    0 0 10px rgba(0,0,0,0.5),
-    0 0 30px rgba(0,0,0,0.2);
-  will-change: transform, opacity;
-}
-#catScreen.visible .cat-eyebrow {
-  opacity: 0.9;
-  transform: translateY(0);
-  transition: opacity 0.8s ease 0.5s, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.5s;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--cat-accent);
+  margin-bottom: 6px;
 }
 
 .cat-title-large {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
+  font-family: 'Fraunces', Georgia, serif;
   font-style: italic;
-  font-size: clamp(3rem, 11vw, 5rem);
-  letter-spacing: 6px; /* premium luxury spacing */
-  line-height: 0.95; color: #fff; margin-bottom: 8px;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  /* Multi-layer text-shadow — readable on both dark AND light backgrounds */
-  text-shadow:
-    0 2px 4px rgba(0,0,0,0.9),
-    0 0 15px rgba(0,0,0,0.7),
-    0 0 40px rgba(0,0,0,0.4),
-    0 0 80px rgba(0,0,0,0.2);
-  position: relative;
-  display: inline-block;
-  will-change: transform, opacity;
-}
-#catScreen.visible .cat-title-large {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.9s ease 0.6s, transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94) 0.6s;
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  line-height: 1.04;
+  color: var(--text);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
 }
 
-/* Animated underline — sweeps from left to right under the title */
-.cat-title-large::after {
-  content: '';
-  display: block;
-  height: 1.5px;
-  margin-top: 8px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 60%, transparent 100%);
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: left;
-  width: 100%;
-}
-#catScreen.visible .cat-title-large::after {
-  opacity: 0.6;
-  transform: scaleX(1);
-  transition: transform 1.4s cubic-bezier(0.25,0.46,0.45,0.94) 0.9s, opacity 0.5s ease 0.85s;
+.cat-hairline {
+  width: 72px;
+  height: 1px;
+  margin: 12px 0 10px;
+  background: linear-gradient(90deg, var(--cat-accent), transparent);
 }
 
 .cat-desc-line {
-  font-family: 'Inter', sans-serif;
-  font-size: 11.5px; color: var(--gold2);
-  letter-spacing: 3.5px;
-  /* NO text-transform — text already uppercase in data with proper Latvian chars */
-  font-weight: 300;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--text);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cat-tagline {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 340px;
+}
+
+/* ── Interactive Sacred-Geometry Orbit & Constellation Nodes ── */
+.constellation-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease-lux);
+}
+
+#catScreen.sheet-open .constellation-stage {
+  transform: translateX(-135px);
+}
+
+@media (max-width: 1180px) and (min-width: 821px) {
+  #catScreen.sheet-open .constellation-stage {
+    transform: translateX(-110px);
+  }
+  #catScreen.sheet-open .cat-tagline {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+}
+
+.orbit-svg {
+  position: absolute;
+  width: min(74vh, 62vw, 660px);
+  height: min(74vh, 62vw, 660px);
+  pointer-events: none;
+}
+
+.orbit-ring-outer {
+  fill: none;
+  stroke: rgba(var(--cat-rgb), 0.18);
+  stroke-width: 1;
+}
+
+.orbit-ring-dashed {
+  fill: none;
+  stroke: rgba(214, 182, 118, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 3 9;
+  transform-origin: 400px 400px;
+  animation: slowOrbit 75s linear infinite;
+}
+
+.orbit-ring-inner {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 1;
+}
+
+.orbit-axis {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1;
+}
+
+.orbit-beam {
+  stroke: var(--cat-accent);
+  stroke-width: 1.4;
+  stroke-opacity: 0;
+  transition: stroke-opacity 0.3s ease;
+}
+.orbit-beam.active { stroke-opacity: 0.72; }
+
+.orbit-pulse {
+  fill: var(--cat-accent);
   opacity: 0;
-  transform: translateY(15px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  text-shadow:
-    0 1px 3px rgba(0,0,0,0.9),
-    0 0 10px rgba(0,0,0,0.5),
-    0 0 30px rgba(0,0,0,0.2);
-  margin-top: 14px;
-  will-change: transform, opacity;
+  transition: opacity 0.3s ease;
 }
-#catScreen.visible .cat-desc-line {
-  opacity: 0.7;
-  transform: translateY(0);
-  transition: opacity 0.8s ease 1s, transform 0.8s ease 1s;
+.orbit-pulse.active { opacity: 0.9; }
+
+@keyframes slowOrbit {
+  to { transform: rotate(360deg); }
 }
 
-/* Old decorative line removed — replaced by title underline above */
-.cat-hero-text::after {
-  display: none;
-}
-
-/* ── SUB-CARDS — FLOATING BUBBLES ── */
 .sub-grid {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 60vh;
-  min-height: 350px;
-  margin-top: 1rem; /* breathing room between header and bubbles */
-  /* No background — full image shows through */
+  width: 0;
+  height: 0;
 }
 
 .sub-card {
   position: absolute;
-  /* JS sets --bx, --by as offsets from center */
-  left: calc(50% + var(--bx, 0px));
-  top:  calc(50% + var(--by, 0px));
-  transform: translate(-50%, -50%) scale(0);
-  opacity: 0;
-
-  /* Bubble shape */
-  width: var(--bubble-size, 110px);
-  height: var(--bubble-size, 110px);
-  border-radius: 50%;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  text-align: center;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  width: 168px;
+  padding: 11px 13px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
   cursor: pointer;
-
-  /* Glass bubble — ultra-transparent, pure glow */
-  background: rgba(255,255,255,0.02) !important;
-  border: none;
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-
-  /* GPU acceleration */
-  will-change: transform, opacity, filter;
-  transform: translate(-50%, -50%) scale(0) translateZ(0);
-
-  /* Asymmetric neon glow — stronger on top-left, fading bottom-right */
-  box-shadow:
-    -4px -6px 25px var(--bubble-glow, rgba(255,255,255,0.10)),
-    4px 8px 35px var(--bubble-glow-dim, rgba(255,255,255,0.03)),
-    0 0 60px var(--bubble-glow-dim, rgba(255,255,255,0.02)),
-    inset 0 1px 0 rgba(255,255,255,0.10),
-    inset 0 -1px 0 rgba(255,255,255,0.02);
-
-  transition: box-shadow 0.5s ease, background 0.5s ease;
-}
-
-/* Bubble shine — asymmetric glass highlight */
-.sub-card::before {
-  content: '';
-  position: absolute;
-  top: 6%; left: 12%;
-  width: 45%; height: 22%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 40% 50%,
-    rgba(255,255,255,0.13), rgba(255,255,255,0.03) 70%, transparent);
-  pointer-events: none;
-  transform: rotate(-15deg);
-}
-
-/* Pulsating glow — slow, asymmetric, each bubble unique */
-.sub-card::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 30% 25%,
-    var(--bubble-glow, rgba(255,255,255,0.06)),
-    transparent 60%);
   opacity: 0;
-  pointer-events: none;
-  animation: glowPulse var(--pulse-dur, 4s) ease-in-out var(--pulse-delay, 0s) infinite alternate;
+  transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px))) scale(0.84);
+  transition:
+    opacity 0.45s var(--ease-lux),
+    transform 0.48s var(--ease-lux),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.3s ease;
+  transition-delay: var(--reveal-delay, 0s);
 }
 
-@keyframes glowPulse {
-  0%   { opacity: 0.15; transform: scale(1) rotate(0deg); }
-  50%  { opacity: 0.45; transform: scale(1.04) rotate(3deg); }
-  100% { opacity: 0.2;  transform: scale(0.98) rotate(-2deg); }
+.sub-card.in {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px))) scale(1);
 }
 
-/* ── Reveal animation — cinematic slow bloom from center ── */
-@keyframes bubbleBloom {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0);
-    filter: blur(12px);
-  }
-  30% {
-    opacity: 0.5;
-    filter: blur(4px);
-  }
-  60% {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(1.06);
-    filter: blur(1px);
-  }
-  85% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.02);
-    filter: blur(0px);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    filter: blur(0px);
-  }
+.sub-card:hover, .sub-card.selected {
+  border-color: var(--cat-accent);
+  background: rgba(12, 15, 26, 0.94);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 26px rgba(var(--cat-rgb), 0.32);
+  transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px) - 4px)) scale(1.04);
+  z-index: 4;
 }
 
-.sub-card.sub-card-in {
-  animation: bubbleBloom 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--reveal-delay, 0s);
+.sub-card.completed {
+  border-color: rgba(214, 182, 118, 0.55);
 }
 
-/* After bloom, gentle floating + breathing */
-.sub-card.sub-card-in.floating {
-  animation:
-    bubbleBloom 2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    bubbleFloat var(--float-dur, 4s) ease-in-out var(--float-delay, 1.5s) infinite alternate,
-    bubbleBreathe var(--breathe-dur, 5s) ease-in-out var(--breathe-delay, 0s) infinite alternate;
+.sub-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--cat-rgb), 0.13);
+  border: 1px solid rgba(var(--cat-rgb), 0.30);
+  color: var(--cat-accent);
 }
 
-/* Gentle vertical drift — GPU-only, no layout reflow.
-   Uses transform (inherits translate from bubbleBloom's final state).
-   bubbleFloat is listed AFTER bubbleBloom in animation list, so it takes over transform. */
-@keyframes bubbleFloat {
-  0%   { transform: translate(-50%, -50%) scale(1); }
-  100% { transform: translate(-50%, calc(-50% + var(--float-y, -8px))) scale(1); }
+.sub-icon-badge svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
 }
 
-/* Breathing — subtle brightness + blur pulsation, organic and alive.
-   Safe to use filter here because .floating is only added AFTER bubbleBloom ends. */
-@keyframes bubbleBreathe {
-  0%   { filter: brightness(1) blur(0px); }
-  50%  { filter: brightness(1.08) blur(0.4px); }
-  100% { filter: brightness(0.96) blur(0px); }
+.sub-card.completed .sub-icon-badge {
+  background: rgba(214, 182, 118, 0.18);
+  border-color: rgba(214, 182, 118, 0.55);
+  color: var(--gold);
 }
 
-/* Exit — cinematic dissolve, not a snap */
-@keyframes bubbleExit {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    filter: blur(0px);
-  }
-  40% {
-    opacity: 0.6;
-    filter: blur(3px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    filter: blur(10px);
-  }
-}
-.sub-card.sub-card-out {
-  animation: bubbleExit 0.7s cubic-bezier(0.4, 0, 0.8, 0.3) forwards;
-  animation-delay: var(--exit-delay, 0s);
-}
-
-/* Hover — neon flare */
-.sub-card:hover {
-  background: rgba(255,255,255,0.06) !important;
-  box-shadow:
-    -6px -8px 35px var(--bubble-glow, rgba(255,255,255,0.18)),
-    6px 10px 45px var(--bubble-glow-dim, rgba(255,255,255,0.06)),
-    0 0 80px var(--bubble-glow, rgba(255,255,255,0.06)),
-    inset 0 1px 0 rgba(255,255,255,0.18),
-    inset 0 -1px 0 rgba(255,255,255,0.04);
-}
-.sub-card:hover::after {
-  opacity: 0.6 !important;
-}
-
-/* ── Bubble content ── */
-.sub-header { display: none; }
-
-.sub-icon {
-  font-size: 26px; display: block; opacity: 0.95;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
-  line-height: 1;
-  margin-bottom: 4px;
-}
-.sub-icon-img {
-  width: 34px; height: 34px;
-  object-fit: contain;
-  border-radius: 50%;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+.sub-meta {
+  min-width: 0;
+  flex: 1;
 }
 
 .sub-title {
-  font-family: 'Inter', sans-serif;
-  font-weight: 400; font-size: 11px;
-  color: rgba(255,255,255,0.95);
-  line-height: 1.3;
-  letter-spacing: 0.2px; /* minimal — preserves Latvian diacritics */
-  text-shadow:
-    0 1px 3px rgba(0,0,0,0.95),
-    0 0 10px rgba(0,0,0,0.7),
-    0 0 24px rgba(0,0,0,0.35);
-  max-width: 95px;
-  padding: 0 5px;
+  font-size: 0.77rem;
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--text);
+  overflow-wrap: anywhere;
 }
 
-.sub-text {
-  display: none; /* hidden in bubble mode */
+.sub-status {
+  margin-top: 2px;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(var(--cat-rgb), 0.85);
 }
 
-/* ── AMBIENT PARTICLES — full-screen living dust on category screen ── */
-.cat-particles {
+.sub-card.completed .sub-status {
+  color: var(--gold);
+}
+
+/* ── Interactive Practice Focus Sheet ── */
+.practice-sheet {
   position: fixed;
-  inset: 0;
-  z-index: 3;
-  overflow: hidden;
-  pointer-events: none;
+  top: 72px;
+  right: clamp(16px, 2.8vw, 38px);
+  bottom: 78px;
+  z-index: 40;
+  width: min(380px, calc(100vw - 32px));
+  max-height: 560px;
+  margin: auto 0;
+  padding: 24px 24px 20px;
+  border-radius: 24px;
+  background: var(--surface-strong);
+  border: 1px solid rgba(var(--cat-rgb), 0.35);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78), 0 0 40px rgba(var(--cat-rgb), 0.16);
+  display: flex;
+  flex-direction: column;
   opacity: 0;
-  transition: opacity 1.5s ease;
-  will-change: opacity;
-  transform: translateZ(0);
-  contain: strict;
-}
-#catScreen.visible .cat-particles {
-  opacity: 1;
-  transition: opacity 1.5s ease 1s;
+  visibility: hidden;
+  transform: translateX(36px) scale(0.97);
+  transition: opacity 0.38s var(--ease-lux), transform 0.42s var(--ease-lux), visibility 0.38s;
 }
 
-.cat-particles .cp {
-  position: absolute;
+.practice-sheet.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.sheet-badge {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--cat-accent);
+}
+
+.sheet-close {
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.35);
-  animation: catParticleFloat linear infinite;
-  will-change: transform, opacity;
-  transform: translateZ(0);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
 }
-.cat-particles .cp-gold {
-  background: rgba(200,169,110,0.5);
-  box-shadow: 0 0 4px rgba(200,169,110,0.3);
-}
-.cat-particles .cp-glow {
-  background: var(--cat-glow-color, rgba(255,255,255,0.3));
-  box-shadow: 0 0 8px var(--cat-glow-color, rgba(255,255,255,0.2));
-}
-
-@keyframes catParticleFloat {
-  0% {
-    transform: translateY(0) translateX(0) scale(1);
-    opacity: 0;
-  }
-  6% { opacity: 1; }
-  80% { opacity: 0.9; }
-  100% {
-    transform: translateY(calc(-100vh - 50px)) translateX(var(--cp-drift, 30px)) scale(0.15);
-    opacity: 0;
-  }
+.sheet-close:hover {
+  border-color: var(--text);
+  color: var(--text);
 }
 
-.scroll-hint {
-  font-family: 'Inter', sans-serif;
-  text-align: center; font-size: 10px;
-  letter-spacing: 3px; color: rgba(255,255,255,0.1);
-  padding-bottom: 2rem;
-  opacity: 0;
+.sheet-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(var(--cat-rgb), 0.14);
+  border: 1px solid rgba(var(--cat-rgb), 0.38);
+  color: var(--cat-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
 }
-#catScreen.visible .scroll-hint {
-  opacity: 1;
-  transition: opacity 0.5s ease 3s;
+.sheet-icon-wrap svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+}
+
+.sheet-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 300;
+  font-style: italic;
+  word-spacing: 0.1em;
+  line-height: 1.18;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.sheet-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(247, 244, 236, 0.86);
+  margin-bottom: 18px;
+}
+
+.sheet-prompt-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(214, 182, 118, 0.22);
+  margin-bottom: auto;
+}
+
+.sheet-prompt-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.sheet-prompt {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.sheet-toggle {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--cat-rgb), 0.42);
+  background: rgba(var(--cat-rgb), 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  transition: all 0.25s var(--ease-lux);
+}
+
+.sheet-toggle:hover {
+  background: rgba(var(--cat-rgb), 0.22);
+}
+
+.sheet-toggle.active {
+  background: rgba(214, 182, 118, 0.20);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.sheet-nav {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-nav-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.sheet-nav-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sheet-counter {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+/* ── Bottom Pillar Switcher Dock ── */
+.pillar-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+}
+
+.dock-item {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s var(--ease-lux);
+}
+
+.dock-item:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dock-item.active {
+  background: rgba(var(--cat-rgb), 0.18);
+  border: 1px solid rgba(var(--cat-rgb), 0.45);
+  color: var(--text);
+}
+
+.dock-num {
+  font-size: 0.64rem;
+  color: var(--cat-accent);
+  opacity: 0.85;
+}
+
+/* ── MOBILE RESPONSIVE LAYOUT (<= 820px) ── */
+@media (max-width: 820px) {
+  html, body {
+    overflow-y: auto;
+  }
+
+  #home {
+    height: auto;
+    min-height: 100dvh;
+    padding: 68px 16px 24px;
+  }
+
+  .home-wrap {
+    height: auto;
+    gap: 18px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+    gap: 12px;
+  }
+
+  .card {
+    aspect-ratio: 3 / 4;
+  }
+
+  .card-footer {
+    padding: 14px 12px;
+  }
+
+  .card-cta {
+    display: none;
+  }
+
+  #catScreen.visible {
+    overflow-y: auto;
+  }
+
+  .cat-bg-fixed, .cat-scrim {
+    position: fixed;
+  }
+
+  .cat-top {
+    padding: 64px 18px 12px;
+    max-width: 100%;
+  }
+
+  .constellation-stage {
+    position: relative;
+    inset: auto;
+    padding: 16px 16px 96px;
+    display: block;
+  }
+
+  #catScreen.sheet-open .constellation-stage {
+    transform: none;
+  }
+
+  .orbit-svg {
+    display: none;
+  }
+
+  .sub-grid {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sub-card {
+    position: relative;
+    width: 100%;
+    padding: 11px 10px;
+    transform: none !important;
+    opacity: 1;
+  }
+
+  .sub-card:hover, .sub-card.selected {
+    transform: translateY(-2px) !important;
+  }
+
+  .practice-sheet {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    width: auto;
+    max-height: 76dvh;
+    overflow-y: auto;
+    transform: translateY(30px) scale(0.98);
+  }
+
+  .practice-sheet.open {
+    transform: translateY(0) scale(1);
+  }
+
+  .pillar-dock {
+    width: calc(100vw - 24px);
+    justify-content: space-between;
+    bottom: 12px;
+    padding: 5px;
+    gap: 3px;
+  }
+
+  .dock-item {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 0.66rem;
+  }
+
+  .dock-num {
+    display: none;
+  }
 }

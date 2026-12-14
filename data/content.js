@@ -1,91 +1,233 @@
 // ═══════════════════════════════════════════════════════════════
 //  Human Upgrade — data/content.js
 //
-//  ŠIS IR VIENĪGAIS FAILS, KO VAJAG EDITĒT!
-//
-//  Kā mainīt tekstu:
-//    - Maini tekstu starp pēdiņām: "Tavs teksts šeit"
-//    - Neizdzēs komatus, kols vai citas pieturzīmes ārpus pēdiņām
-//
-//  Kā pievienot bildes:
-//    image:   kārts bilde (portrets, ~600×840) — redzama home ekrānā
-//    bgImage: fona bilde (landscape, ~1920×1080) — redzama category ekrānā
-//             Ja bgImage nav norādīts, izmantos image
-//
-//    1. Ieliec bildes mapē images/
-//    2. Norādi ceļus zemāk
-//
-//  Kā mainīt ikoniņas (emoji) sub-kartēm:
-//    - Vienkārši nomainī emoji simbolu starp pēdiņām
+//  ŠIS IR GALVENAIS SATURA FAILS!
+//  Vari droši rediģēt tekstus, aprakstus, jautājumus un bilžu ceļus.
 // ═══════════════════════════════════════════════════════════════
 
 const CATEGORIES = [
   {
-    key:   'spiritual',
-    num:   '01',
-    name:  'Spiritual',
-    sub:   'DVĒSELES ATTĪSTĪBA',
-    bg:    '#0d1428',
-    image:   'images/spiritual.png',
-    // bgImage: 'images/spiritual-bg.png',   // atkomentet kad būs landscape bilde
+    key: 'spiritual',
+    num: '01',
+    name: 'Spiritual',
+    sub: 'DVĒSELES ATTĪSTĪBA',
+    tagline: 'Klusums, jēga un saikne ar kaut ko lielāku par ikdienas troksni.',
+    bg: '#060b18',
+    accent: '#7aa7ff',
+    accentRgb: '122, 167, 255',
+    image: 'images/spiritual_v2.webp',
+    bgImage: 'images/spiritual_v2.webp',
     items: [
-      { icon: '🌀', title: 'Meditācija',              desc: 'Ikdienas klusuma prakse — 10–30 min, lai iepazītu sevi' },
-      { icon: '🍄', title: 'Psihedēliskā pieredze',   desc: 'Apzināts brauciens ar mushroom vai citiem augiem' },
-      { icon: '💬', title: 'Spirituālas sarunas',     desc: 'Dziļas pārrunas par dzīvi, dvēseli, jēgu' },
-      { icon: '🎬', title: 'Izglītojošie video',      desc: 'Dokumentālfilmas un lekcijas par apziņu un dvēseli' },
-      { icon: '📿', title: 'Rituāli & prakse',        desc: 'Personīgi rituāli — altāri, pateicība, enerģētiskā tīrīšana' },
-      { icon: '🌿', title: 'Daba & klusums',          desc: 'Laiks dabā bez telefona, novērojot un esot klāt' },
+      {
+        icon: '🌀',
+        iconKey: 'meditation',
+        title: 'Meditācija',
+        desc: 'Ikdienas klusuma prakse — 10–30 min, lai iepazītu sevi un nomierinātu prāta troksni.',
+        prompt: 'Aizver acis uz 5 minūtēm šodien un vienkārši vēro savu elpu bez vērtēšanas.'
+      },
+      {
+        icon: '🍄',
+        iconKey: 'psychedelic',
+        title: 'Psihedēliskā pieredze',
+        desc: 'Apzināts brauciens ar mushroom vai citiem augiem — dziļai perspektīvas maiņai un sevis izziņai.',
+        prompt: 'Skaidrs nodoms, droša vide un integrācija pēc pieredzes ir svarīgāka par pašu lidojumu.'
+      },
+      {
+        icon: '💬',
+        iconKey: 'dialogue',
+        title: 'Spirituālas sarunas',
+        desc: 'Dziļas pārrunas par dzīvi, dvēseli, jēgu un to, kas paliek pāri aiz ārējām lomām.',
+        prompt: 'Uzdod kādam tuviniekam šonedēļ jautājumu, par kuru ikdienā parasti nerunā.'
+      },
+      {
+        icon: '🎬',
+        iconKey: 'cinema',
+        title: 'Izglītojošie video',
+        desc: 'Dokumentālfilmas un lekcijas par apziņu, filosofiju un dvēseles evolūciju.',
+        prompt: 'Aizstāj 30 minūtes bezmērķīgas skrollēšanas ar vienu dziļu lekciju vai dokumentālo stāstu.'
+      },
+      {
+        icon: '📿',
+        iconKey: 'ritual',
+        title: 'Rituāli & prakse',
+        desc: 'Personīgi rituāli — svece, pateicība, enerģētiskā tīrīšana un dienas nodoma ielikšana.',
+        prompt: 'Izveido savu 3 minūšu rīta vai vakara rituālu, kas iezemē un atgādina par būtisko.'
+      },
+      {
+        icon: '🌿',
+        iconKey: 'nature',
+        title: 'Daba & klusums',
+        desc: 'Laiks dabā bez telefona, novērojot mežu, vēju un esot pilnībā klātesošam.',
+        prompt: 'Dodies 20 minūšu pastaigā bez austiņām — klausies tikai mežu, ūdeni un savus soļus.'
+      }
     ]
   },
   {
-    key:   'emotional',
-    num:   '02',
-    name:  'Emotional',
-    sub:   'EMOCIJU PASAULE',
-    bg:    '#1a0a2e',
-    image:   'images/emotional.png',
-    // bgImage: 'images/emotional-bg.png',  // atkomentet kad būs landscape bilde
+    key: 'emotional',
+    num: '02',
+    name: 'Emotional',
+    sub: 'EMOCIJU PASAULE',
+    tagline: 'Spēja sajust pilnā spektrā, nosaukt vārdā un nebaidīties būt patiesam.',
+    bg: '#11061c',
+    accent: '#c78cff',
+    accentRgb: '199, 140, 255',
+    image: 'images/emotional_v2.webp',
+    bgImage: 'images/emotional_v2.webp',
     items: [
-      { icon: '🗣',  title: 'Dalīšanās',            desc: 'Runāt atklāti par savām sajūtām ar uzticamu cilvēku' },
-      { icon: '📓',  title: 'Jūtu dienasgrāmata',   desc: 'Ikdienas rakstīšana — ko sajutu, kas izraisīja, kā reaģēju' },
-      { icon: '🪞',  title: 'Spoguļošanās',         desc: 'Mācīties atpazīt emocijas pirms tās pārņem' },
-      { icon: '🤝',  title: 'Terapija vai koučings', desc: 'Profesionāla palīdzība emocionālo bloku atrisināšanā' },
-      { icon: '🎭',  title: 'Mākslas terapija',     desc: 'Gleznošana, mūzika vai kustība kā izjūtu kanāls' },
-      { icon: '❤',   title: 'Ievainojamība',        desc: 'Ļaut sevi redzēt — patiesums pret sevi un citiem' },
+      {
+        icon: '🗣',
+        iconKey: 'sharing',
+        title: 'Dalīšanās',
+        desc: 'Runāt atklāti par savām sajūtām ar uzticamu cilvēku bez maskām un aizsardzības.',
+        prompt: 'Pasaki kādam uzticamam cilvēkam, kā Tu patiesībā šodien jūties — nevis tikai "viss kārtībā".'
+      },
+      {
+        icon: '📓',
+        iconKey: 'journal',
+        title: 'Jūtu dienasgrāmata',
+        desc: 'Ikdienas rakstīšana — ko sajutu, kas to izraisīja, un kā ķermenis uz to reaģēja.',
+        prompt: 'Pieraksti 3 teikumus par spēcīgāko šodienas emociju un to, ko tā mēģināja pasargāt.'
+      },
+      {
+        icon: '🪞',
+        iconKey: 'mirror',
+        title: 'Spoguļošanās',
+        desc: 'Mācīties atpazīt emocijas un citu cilvēku iedarbinātos trigerus, pirms tie pārņem stūri.',
+        prompt: 'Kad nākamreiz kāds Tevi aizkaitina, pajautā: kādu manu paša daļu šis spogulis rāda?'
+      },
+      {
+        icon: '🤝',
+        iconKey: 'therapy',
+        title: 'Terapija vai koučings',
+        desc: 'Profesionāla palīdzība emocionālo bloku atrisināšanā un veselīgu robežu veidošanā.',
+        prompt: 'Atbalsta lūgšana ir drosmes, nevis vājuma pazīme — pārskati, kur noderētu skats no malas.'
+      },
+      {
+        icon: '🎭',
+        iconKey: 'art',
+        title: 'Mākslas terapija',
+        desc: 'Gleznošana, mūzika, rakstīšana vai brīva kustība kā izjūtu kanāls bez vārdiem.',
+        prompt: 'Ieslēdz vienu skaņdarbu un ļauj rokai vai ķermenim izteikt sajūtu bez loģikas filtra.'
+      },
+      {
+        icon: '❤',
+        iconKey: 'vulnerability',
+        title: 'Ievainojamība',
+        desc: 'Ļaut sevi redzēt tādu, kāds esi — patiesums pret sevi un drosme sirds atvērtībai.',
+        prompt: 'Kurā situācijā Tu šobrīd liec bruņas, lai gan patiesībā vēlies tuvību vai sapratni?'
+      }
     ]
   },
   {
-    key:   'intellectual',
-    num:   '03',
-    name:  'Intellectual',
-    sub:   'PRĀTA ATTĪSTĪBA',
-    bg:    '#071a0f',
-    image:   'images/intellectual.png',
-    // bgImage: 'images/intellectual-bg.png', // atkomentet kad būs landscape bilde
+    key: 'intellectual',
+    num: '03',
+    name: 'Intellectual',
+    sub: 'PRĀTA ATTĪSTĪBA',
+    tagline: 'Skaidra domāšana, zinātkāre un spēja savienot sarežģītas sistēmas vienā bildē.',
+    bg: '#04120c',
+    accent: '#4de39e',
+    accentRgb: '77, 227, 158',
+    image: 'images/intellectual_v2.webp',
+    bgImage: 'images/intellectual_v2.webp',
     items: [
-      { icon: '🧠', title: 'Cilvēka uzbūve',       desc: 'Kā strādā smadzenes, nervu sistēma, hormoni' },
-      { icon: '🌍', title: 'Pasaules mehānismi',   desc: 'Ekonomika, politika, fizika — kā pasaule ir sakārtota' },
-      { icon: '📚', title: 'Lasīšana',             desc: 'Grāmatas, raksti, zinātniski pētījumi' },
-      { icon: '🎧', title: 'Podkāsti & lekcijas',  desc: 'TED, filosofija, psiholoģija, zinātne austiņās' },
-      { icon: '♟',  title: 'Kritiskā domāšana',    desc: 'Argumentācija, loģika, kognitīvo aizspriedumu izpratne' },
-      { icon: '✍',  title: 'Rakstīšana & sintēze', desc: 'Apstrādāt uzzināto — pieraksti, esejas, ideju kartes' },
+      {
+        icon: '🧠',
+        iconKey: 'anatomy',
+        title: 'Cilvēka uzbūve',
+        desc: 'Kā strādā smadzenes, nervu sistēma, neirotransmiteri un hormoni aiz mūsu lēmumiem.',
+        prompt: 'Izpēti vienu ieradumu caur dopamīna vai kortizola prizmu — bioloģija izskaidro ļoti daudz.'
+      },
+      {
+        icon: '🌍',
+        iconKey: 'systems',
+        title: 'Pasaules mehānismi',
+        desc: 'Ekonomika, tehnoloģijas, vēsture un fizika — kā pasaule patiesībā ir sakārtota.',
+        prompt: 'Izvēlies vienu aktuālu notikumu un mēģini atrast tā pirmsākumu 10–30 gadus atpakaļ.'
+      },
+      {
+        icon: '📚',
+        iconKey: 'reading',
+        title: 'Lasīšana',
+        desc: 'Grāmatas, esejas un zinātniski pētījumi, kas paplašina vārdu krājumu un domāšanas horizontu.',
+        prompt: 'Izlasi šovakar vismaz 10 lappuses grāmatas, kas liek apstāties un padomāt.'
+      },
+      {
+        icon: '🎧',
+        iconKey: 'podcasts',
+        title: 'Podkāsti & lekcijas',
+        desc: 'Filosofija, psiholoģija, zinātne un spēcīgu domātāju sarunas austiņās ceļā.',
+        prompt: 'Pēc labas sarunas noklausīšanās pieraksti vienu ideju, ar kuru gribi paeksperimentēt.'
+      },
+      {
+        icon: '♟',
+        iconKey: 'critical',
+        title: 'Kritiskā domāšana',
+        desc: 'Argumentācija, loģika un savu kognitīvo aizspriedumu pamanīšana reāllaikā.',
+        prompt: 'Atrodi vienu pārliecību, kurai šobrīd tici uz 100%, un godīgi pameklē pretargumentus.'
+      },
+      {
+        icon: '✍',
+        iconKey: 'synthesis',
+        title: 'Rakstīšana & sintēze',
+        desc: 'Apstrādāt uzzināto — pieraksti, esejas un ideju kartes, kas pārvērš zināšanas skaidrībā.',
+        prompt: 'Paskaidro vienu sarežģītu tēmu 3 vienkāršos teikumos tā, it kā stāstītu draugam.'
+      }
     ]
   },
   {
-    key:   'physical',
-    num:   '04',
-    name:  'Physical',
-    sub:   'ĶERMEŅA IEPAZĪŠANA',
-    bg:    '#1c0808',
-    image:   'images/physical.png',
-    // bgImage: 'images/physical-bg.png',  // atkomentet kad būs landscape bilde
+    key: 'physical',
+    num: '04',
+    name: 'Physical',
+    sub: 'ĶERMEŅA IEPAZĪŠANA',
+    tagline: 'Vitalitāte, spēks, elpa un cieņa pret ķermeni kā savu vienīgo mājvietu.',
+    bg: '#160508',
+    accent: '#ff6e7a',
+    accentRgb: '255, 110, 122',
+    image: 'images/physical_v2.webp',
+    bgImage: 'images/physical_v2.webp',
     items: [
-      { icon: '🔥', title: 'Kundalini & enerģija',    desc: 'Elpošanas prakse, kundalini joga, enerģijas pamošanās' },
-      { icon: '🌹', title: 'Seksuālā pašizzināšana',  desc: 'Sava ķermeņa, vēlmju un enerģijas izpēte' },
-      { icon: '🧘', title: 'Joga',                    desc: 'Hatha, yin vai vinyāsa — kustība kā meditācija' },
-      { icon: '💪', title: 'Gym & spēks',             desc: 'Trenažieri, funkcionālais spēks, fiziskā disciplīna' },
-      { icon: '🏃', title: 'Fiziskās aktivitātes',    desc: 'Skriešana, peldēšana, sports, kustība dabā' },
-      { icon: '🛁', title: 'Ķermeņa rituāli',         desc: 'Aukstais duš, masāža, miega higiēna, atveseļošanās' },
+      {
+        icon: '🔥',
+        iconKey: 'energy',
+        title: 'Kundalini & enerģija',
+        desc: 'Elpošanas prakses, kundalini joga un dzīvības enerģijas apzināta modināšana ķermenī.',
+        prompt: 'Pamēģini 3 minūtes dziļu, ritmisku elpošanu no rīta un sajūti, kā mainās ķermeņa siltums.'
+      },
+      {
+        icon: '🌹',
+        iconKey: 'sensuality',
+        title: 'Seksuālā pašizzināšana',
+        desc: 'Sava ķermeņa, jutīguma, vēlmju un radošās dzīvības enerģijas apzināta izpēte.',
+        prompt: 'Vēro ķermeņa sajūtas lēnāk un ar lielāku klātbūtni, atbrīvojoties no steigas un spriedzes.'
+      },
+      {
+        icon: '🧘',
+        iconKey: 'yoga',
+        title: 'Joga',
+        desc: 'Hatha, yin vai vinyāsa — kustība savienojumā ar elpu kā aktīva ķermeņa meditācija.',
+        prompt: 'Izstaipi mugurkaulu un gurnus 10 minūtes — ķermenis glabā visu, ko prāts ir aizmirsis.'
+      },
+      {
+        icon: '💪',
+        iconKey: 'strength',
+        title: 'Gym & spēks',
+        desc: 'Spēka treniņi, funkcionālā izturība un fiziskā disciplīna ilgtermiņa jaudai.',
+        prompt: 'Konsekvence vienmēr uzvar varonību — šodien pietiek ar vienu kvalitatīvu treniņu.'
+      },
+      {
+        icon: '🏃',
+        iconKey: 'cardio',
+        title: 'Fiziskās aktivitātes',
+        desc: 'Skriešana, peldēšana, sports un kustība svaigā gaisā sirds un plaušu brīvībai.',
+        prompt: 'Iz kustini ķermeni līdz vieglam pulsa kāpumam — kustība ātri attīra sastrēgušas domas.'
+      },
+      {
+        icon: '🛁',
+        iconKey: 'recovery',
+        title: 'Ķermeņa rituāli',
+        desc: 'Aukstā duša, pirts, masāža, uzturs un kvalitatīvs miegs pilnvērtīgai atjaunošanai.',
+        prompt: 'Izslēdz ekrānus 45 minūtes pirms miega un ļauj nervu sistēmai mierīgi pāriet naktī.'
+      }
     ]
   }
 ];

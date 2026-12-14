@@ -1,627 +1,682 @@
 // ═══════════════════════════════════════════════════════════════
-//  Human Upgrade — js/app.js
-//  Zoom-in immersive transitions
+//  Human Upgrade — js/app.js (V2)
+//  Silky Portal Dive, 24 Fine-Line SVGs, Interactive Constellation,
+//  Practice Sheet Drawer, LocalStorage Progress & Gentle Chimes
 // ═══════════════════════════════════════════════════════════════
 
-// SVG illustrations — shown until you replace with real images
-const SVG_ART = {
-  spiritual: `<svg class="art-svg" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="50" cy="65" r="42" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
-    <circle cx="50" cy="65" r="32" stroke="rgba(255,255,255,0.06)" stroke-width="0.5" stroke-dasharray="3 5"/>
-    <circle cx="50" cy="65" r="22" stroke="rgba(200,169,110,0.1)" stroke-width="0.5"/>
-    <g stroke="rgba(200,169,110,0.45)" stroke-width="0.6">
-      <line x1="50" y1="17" x2="50" y2="8"/><line x1="50" y1="113" x2="50" y2="122"/>
-      <line x1="8" y1="65" x2="17" y2="65"/><line x1="83" y1="65" x2="92" y2="65"/>
-      <line x1="20" y1="30" x2="27" y2="37"/><line x1="73" y1="93" x2="80" y2="100"/>
-      <line x1="80" y1="30" x2="73" y2="37"/><line x1="27" y1="93" x2="20" y2="100"/>
-    </g>
-    <path d="M50 90 C38 80 31 68 35 54 C37 47 41 43 45 47 C44 39 47 29 50 22 C53 29 56 39 55 47 C59 43 63 47 65 54 C69 68 62 80 50 90Z" fill="rgba(255,255,255,0.5)"/>
-    <path d="M50 83 C44 75 41 66 44 57 C46 51 48 49 50 52 C52 49 54 51 56 57 C59 66 56 75 50 83Z" fill="rgba(200,169,110,0.55)"/>
-  </svg>`,
+(function () {
+  'use strict';
 
-  emotional: `<svg class="art-svg" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 112 L50 28" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
-    <path d="M50 38 C43 34 35 32 26 34" stroke="rgba(255,255,255,0.5)" stroke-width="0.75" fill="none" stroke-linecap="round"/>
-    <path d="M50 48 C42 44 32 40 21 41" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 58 C41 54 30 50 18 50" stroke="rgba(255,255,255,0.4)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 68 C41 64 30 61 20 61" stroke="rgba(255,255,255,0.35)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 78 C43 75 35 72 27 72" stroke="rgba(255,255,255,0.28)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 38 C57 34 65 32 74 34" stroke="rgba(255,255,255,0.5)" stroke-width="0.75" fill="none" stroke-linecap="round"/>
-    <path d="M50 48 C58 44 68 40 79 41" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 58 C59 54 70 50 82 50" stroke="rgba(255,255,255,0.4)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 68 C59 64 70 61 80 61" stroke="rgba(255,255,255,0.35)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 78 C57 75 65 72 73 72" stroke="rgba(255,255,255,0.28)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M50 28 C48 20 50 14 50 10 C50 14 52 20 50 28Z" fill="rgba(200,169,110,0.7)"/>
-    <circle cx="50" cy="112" r="2.5" fill="rgba(200,169,110,0.4)"/>
-  </svg>`,
+  const STORAGE_KEY = 'human_upgrade_active_v1';
 
-  intellectual: `<svg class="art-svg" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="50" cy="56" rx="29" ry="27" stroke="rgba(255,255,255,0.2)" stroke-width="0.7"/>
-    <path d="M50 29 L50 83" stroke="rgba(255,255,255,0.1)" stroke-width="0.6" stroke-dasharray="2 4"/>
-    <path d="M34 40 C29 44 27 52 31 58" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" fill="none" stroke-linecap="round"/>
-    <path d="M31 58 C29 64 31 70 37 72" stroke="rgba(255,255,255,0.38)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
-    <path d="M21 53 C23 46 28 42 34 40" stroke="rgba(255,255,255,0.3)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M38 32 C42 28 46 29 48 33" stroke="rgba(255,255,255,0.35)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M66 40 C71 44 73 52 69 58" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" fill="none" stroke-linecap="round"/>
-    <path d="M69 58 C71 64 69 70 63 72" stroke="rgba(255,255,255,0.38)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
-    <path d="M79 53 C77 46 72 42 66 40" stroke="rgba(255,255,255,0.3)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M62 32 C58 28 54 29 52 33" stroke="rgba(255,255,255,0.35)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <rect x="44" y="83" width="12" height="7" rx="3.5" fill="rgba(255,255,255,0.1)"/>
-    <circle cx="39" cy="50" r="2" fill="rgba(200,169,110,0.7)"/>
-    <circle cx="61" cy="50" r="2" fill="rgba(200,169,110,0.7)"/>
-    <circle cx="50" cy="64" r="1.5" fill="rgba(200,169,110,0.45)"/>
-    <line x1="39" y1="50" x2="61" y2="50" stroke="rgba(200,169,110,0.2)" stroke-width="0.5"/>
-  </svg>`,
+  // ── 24 Bespoke Thin-Stroke (1.35px) SVG Icons ──
+  const PRACTICE_SVGS = {
+    meditation: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>`,
+    psychedelic: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12c0-4.2 3.1-7.5 7-7.5s7 3.3 7 7.5H5z"/><path d="M10 12v6.5a2 2 0 0 0 4 0V12"/><circle cx="9.5" cy="8.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="9" r=".8" fill="currentColor"/></svg>`,
+    dialogue: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a7 7 0 0 1 13-3.5M20 13a7 7 0 0 1-13 3.5L4 19l1.2-3.2"/><circle cx="10" cy="12" r=".7" fill="currentColor"/><circle cx="14" cy="12" r=".7" fill="currentColor"/></svg>`,
+    cinema: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10,8.5 16,12 10,15.5"/></svg>`,
+    ritual: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.4 2.8 4.4 0 6.5-2.8-2.1-2-4.1 0-6.5z"/><rect x="8.5" y="10.5" width="7" height="9.5" rx="1.5"/><line x1="6" y1="20" x2="18" y2="20"/></svg>`,
+    nature: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-6.5.5-11.5 5-12 12 7-.5 11.5-5.5 12-12z"/><path d="M7 17c2.5-3 6-6.5 10-9"/><path d="M5 19l2-2"/></svg>`,
 
-  physical: `<svg class="art-svg" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 90 C31 76 17 63 17 47 C17 35 25 27 35 27 C41 27 46 30 50 35 C54 30 59 27 65 27 C75 27 83 35 83 47 C83 63 69 76 50 90Z" stroke="rgba(255,255,255,0.22)" stroke-width="0.7" fill="rgba(255,255,255,0.03)"/>
-    <path d="M50 35 L50 20 C50 16 54 14 58 16 L67 20" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
-    <path d="M50 20 L41 16" stroke="rgba(255,255,255,0.22)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    <path d="M29 44 C33 41 39 43 43 47 C47 51 45 57 50 60 C55 57 53 51 57 47 C61 43 67 41 71 44" stroke="rgba(200,169,110,0.38)" stroke-width="0.7" fill="none"/>
-    <path d="M14 104 L24 104 L29 95 L33 112 L37 99 L41 104 L59 104 L63 99 L67 112 L71 95 L76 104 L86 104" stroke="rgba(200,169,110,0.55)" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="50" cy="54" r="6" fill="rgba(180,60,60,0.12)"/>
-  </svg>`
-};
+    sharing: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>`,
+    journal: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><line x1="9.5" y1="8.5" x2="14.5" y2="8.5"/><line x1="9.5" y1="12" x2="14.5" y2="12"/><line x1="9.5" y1="15.5" x2="12.5" y2="15.5"/></svg>`,
+    mirror: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10.5" rx="5.5" ry="7"/><path d="M9.5 8.5l5 4"/><line x1="12" y1="17.5" x2="12" y2="21"/><line x1="9" y1="21" x2="15" y2="21"/></svg>`,
+    therapy: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c4.5-2.4 7-5.5 7-10.2 0-2.5-1.8-4.3-4.1-4.3-1.3 0-2.3.7-2.9 1.7-.6-1-1.6-1.7-2.9-1.7C6.8 5.5 5 7.3 5 9.8c0 4.7 2.5 7.8 7 10.2z"/><path d="M9 12h6M12 9v6"/></svg>`,
+    art: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8 14c1.5-3 3.5-5 8-6"/><circle cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/></svg>`,
+    vulnerability: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-6.5-4.3-6.5-9.5a3.7 3.7 0 0 1 6.5-2.4 3.7 3.7 0 0 1 6.5 2.4c0 5.2-6.5 9.5-6.5 9.5z"/><circle cx="12" cy="11.2" r="1.4"/></svg>`,
 
-// ── State ──
-let isAnimating = false;
-let lastOpenedCard = null;
-let activePortalClone = null; // keep clone as bg until going home
+    anatomy: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2"/><circle cx="6.5" cy="14" r="2"/><circle cx="17.5" cy="14" r="2"/><circle cx="12" cy="18.5" r="1.8"/><path d="M12 8v8.7M8.2 12.8l2.5-5.3M15.8 12.8l-2.5-5.3M8.4 14.9l2.1 2.4M15.6 14.9l-2.1 2.4"/></svg>`,
+    systems: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="8" ry="3.2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`,
+    reading: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5c2.5-1 5.5-.5 8.5 1.5 3-2 6-2.5 8.5-1.5v11.5c-2.5-1-5.5-.5-8.5 1.5-3-2-6-2.5-8.5-1.5V6.5z"/><line x1="12" y1="8" x2="12" y2="19.5"/></svg>`,
+    podcasts: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="2"/><path d="M8.5 14.5a5 5 0 0 1 0-7M15.5 7.5a5 5 0 0 1 0 7M5.5 17a8.8 8.8 0 0 1 0-12M18.5 5a8.8 8.8 0 0 1 0 12M12 13v7"/></svg>`,
+    critical: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 20,12 12,21 4,12"/><circle cx="12" cy="12" r="2.2"/></svg>`,
+    synthesis: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>`,
 
-// ── Build home screen cards ──
-function buildCards() {
-  const grid = document.getElementById('cardGrid');
-  CATEGORIES.forEach((cat, idx) => {
-    const card = document.createElement('div');
-    card.className = 'card' + (cat.image ? ' has-image' : '');
-    card.style.background = cat.bg;
-    card.dataset.key = cat.key;
-    card.addEventListener('click', () => openCat(cat.key, card));
+    energy: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polygon points="13,3 6,13.5 11.5,13.5 11,21 18,10.5 12.5,10.5"/></svg>`,
+    sensuality: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c4.5-3 6.5-6.5 6.5-10.5A6.5 6.5 0 0 0 12 3a6.5 6.5 0 0 0-6.5 6.5C5.5 13.5 7.5 17 12 20z"/><circle cx="12" cy="9.5" r="2.2"/></svg>`,
+    yoga: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2"/><path d="M7 12.5l5-2.5 5 2.5"/><path d="M5 17.5c2.2-1.8 4.8-2.5 7-2.5s4.8.7 7 2.5"/><line x1="12" y1="10" x2="12" y2="15"/></svg>`,
+    strength: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><rect x="3.5" y="9" width="2.5" height="6" rx=".8"/><rect x="18" y="9" width="2.5" height="6" rx=".8"/><rect x="7" y="7.5" width="2" height="9" rx=".7"/><rect x="15" y="7.5" width="2" height="9" rx=".7"/></svg>`,
+    cardio: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,13 7.5,13 10,6.5 13.5,17.5 16,12 21,12"/></svg>`,
+    recovery: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 14.5A6.5 6.5 0 0 1 9.5 6.5a6.5 6.5 0 1 0 8 8z"/></svg>`
+  };
 
-    const artHTML = cat.image
-      ? '' // image cards use full-bleed background instead
-      : (SVG_ART[cat.key] || '');
-
-    const bgImgHTML = cat.image
-      ? `<div class="card-bg-img"><img src="${cat.image}" alt="${cat.name}"></div>`
-      : '';
-
-    card.innerHTML = `
-      ${bgImgHTML}
-      <div class="card-texture"></div>
-      <div class="card-particles"></div>
-      <div class="card-shimmer"></div>
-      <div class="card-inner">
-        <div class="card-art">${artHTML}</div>
-        <div class="card-footer">
-          <span class="card-name">${cat.name}</span>
-        </div>
-      </div>`;
-    grid.appendChild(card);
-  });
-}
-
-// ── PORTAL DIVE OPEN — CINEMATIC ──
-function openCat(key, cardEl) {
-  if (isAnimating) return;
-  isAnimating = true;
-  lastOpenedCard = cardEl;
-
-  const cat = CATEGORIES.find(c => c.key === key);
-  if (!cat) { isAnimating = false; return; }
-
-  const rect = cardEl.getBoundingClientRect();
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-
-  // ─── 1. Create backdrop blur ───
-  const backdrop = document.createElement('div');
-  backdrop.className = 'zoom-backdrop';
-  document.body.appendChild(backdrop);
-
-  // ─── 2. Clone the card visually ───
-  const clone = document.createElement('div');
-  clone.className = 'portal-clone';
-  clone.style.top = rect.top + 'px';
-  clone.style.left = rect.left + 'px';
-  clone.style.width = rect.width + 'px';
-  clone.style.height = rect.height + 'px';
-
-  if (cat.image) {
-    clone.innerHTML = `<img src="${cat.image}" alt="${cat.name}">`;
-  } else {
-    // For non-image cards, capture background style
-    clone.style.background = cat.bg;
-    const textures = {
-      spiritual:    'radial-gradient(ellipse at 30% 80%, rgba(30,80,180,0.4), transparent 55%), radial-gradient(ellipse at 70% 20%, rgba(100,160,255,0.2), transparent 45%)',
-      emotional:    'radial-gradient(ellipse at 60% 30%, rgba(140,50,200,0.4), transparent 55%), radial-gradient(ellipse at 30% 80%, rgba(200,100,255,0.15), transparent 45%)',
-      intellectual: 'radial-gradient(ellipse at 40% 70%, rgba(30,160,80,0.35), transparent 55%), radial-gradient(ellipse at 70% 20%, rgba(80,200,120,0.15), transparent 45%)',
-      physical:     'radial-gradient(ellipse at 50% 50%, rgba(180,40,40,0.4), transparent 55%), radial-gradient(ellipse at 30% 80%, rgba(255,100,60,0.15), transparent 45%)'
-    };
-    clone.style.backgroundImage = textures[cat.key] || '';
-    clone.innerHTML = `<div class="portal-clone-bg" style="display:flex;align-items:center;justify-content:center;">${SVG_ART[cat.key] || ''}</div>`;
-  }
-
-  document.body.appendChild(clone);
-  activePortalClone = clone; // may get replaced by fullBg later
-
-  // ─── 3. Calculate FLIP transform ───
-  // We want the clone to fill the viewport
-  const scaleX = vw / rect.width;
-  const scaleY = vh / rect.height;
-  const scale = Math.max(scaleX, scaleY); // cover, not contain
-  const endX = (vw / 2) - (rect.left + rect.width / 2);
-  const endY = (vh / 2) - (rect.top + rect.height / 2);
-
-  // ─── 4. Hide original card ───
-  cardEl.style.opacity = '0';
-
-  // ─── 5. Prepare category content (overlay is hidden via visibility) ───
-  populateCatScreen(cat);
-  spawnCatParticles(cat.key);
-  const catScreen = document.getElementById('catScreen');
-  catScreen.classList.remove('visible');
-  catScreen.scrollTop = 0;
-  catScreen.querySelectorAll('.sub-card').forEach(sc => {
-    sc.classList.remove('sub-card-in');
-    sc.classList.remove('sub-card-out');
-    sc.classList.remove('floating');
-  });
-
-  // Force reflow
-  clone.offsetHeight;
-
-  // ─── 6. Start the portal dive ───
-  backdrop.classList.add('active');
-  document.querySelector('.home-wrap').classList.add('fading-out');
-
-  // Shader tint: match category color
-  if (window.shaderLayer && window.shaderTints) {
-    const t = window.shaderTints[cat.key] || [1, 1, 1];
-    window.shaderLayer.setTint(t[0], t[1], t[2]);
-  }
-
-  // Parallax: dust layer zooms with the portal for depth
-  const ambientDust = document.getElementById('ambientDust');
-  ambientDust.classList.remove('settled');
-  ambientDust.classList.add('zooming');
-
-  // ─── 6a. Pre-set bgFixed image (hidden) so it's ready for crossfade ───
-  const bgFixed = document.getElementById('catBgFixed');
-  const bgSrc = cat.bgImage || cat.image;
-  if (bgSrc) {
-    bgFixed.style.transition = 'none';
-    bgFixed.style.opacity = '0';
-    bgFixed.style.backgroundImage = `url('${bgSrc}')`;
-    bgFixed.style.backgroundColor = '';
-  } else {
-    bgFixed.style.transition = 'none';
-    bgFixed.style.opacity = '0';
-    bgFixed.style.backgroundImage = '';
-    bgFixed.style.backgroundColor = cat.bg;
-  }
-  bgFixed.offsetHeight; // force reflow
-
-  // Animate clone with CSS transition (GPU accelerated transform) — SLOWER
-  clone.style.transition = `
-    transform 1.4s cubic-bezier(0.4, 0, 0.12, 1),
-    border-radius 1.1s cubic-bezier(0.4, 0, 0.15, 1)`;
-
-  requestAnimationFrame(() => {
-    clone.style.transform = `translate(${endX}px, ${endY}px) scale(${scale})`;
-    clone.style.borderRadius = '0px';
-  });
-
-  // ─── 7. Flash of light at card center ───
-  setTimeout(() => {
-    const flash = document.createElement('div');
-    flash.className = 'portal-flash';
-    const flashX = ((rect.left + rect.width / 2) / vw * 100);
-    const flashY = ((rect.top + rect.height / 2) / vh * 100);
-    flash.style.setProperty('--flash-x', flashX + '%');
-    flash.style.setProperty('--flash-y', flashY + '%');
-    document.body.appendChild(flash);
-    setTimeout(() => flash.remove(), 1100);
-  }, 400);
-
-  // ─── 8. Spawn floating dust particles ───
-  setTimeout(() => {
-    const dust = document.createElement('div');
-    dust.className = 'portal-dust';
-    for (let i = 0; i < 20; i++) {
-      const pd = document.createElement('div');
-      pd.className = 'pd';
-      const size = 1 + Math.random() * 3;
-      pd.style.width = size + 'px';
-      pd.style.height = size + 'px';
-      pd.style.left = (10 + Math.random() * 80) + '%';
-      pd.style.top = (30 + Math.random() * 50) + '%';
-      pd.style.animationDelay = (Math.random() * 0.8) + 's';
-      if (Math.random() > 0.5) pd.style.background = 'rgba(255,255,255,0.3)';
-      dust.appendChild(pd);
+  // ── Subtle Web Audio Harmonic Chimes ──
+  const SoundFX = {
+    enabled: false,
+    ctx: null,
+    toggle() {
+      this.enabled = !this.enabled;
+      if (this.enabled && !this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new Ctx();
+      }
+      if (this.enabled && this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      if (this.enabled) this.chime(528, 0.08, 0.25);
+      return this.enabled;
+    },
+    chime(freq = 432, vol = 0.055, dur = 0.24) {
+      if (!this.enabled || !this.ctx) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.015, now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch {}
     }
-    document.body.appendChild(dust);
-    setTimeout(() => dust.remove(), 4000);
-  }, 500);
+  };
 
-  // ─── 9. Begin crossfade: bgFixed fades IN while clone fades OUT ───
-  // Start crossfade DURING the zoom (at ~70% of zoom duration) for seamless blend
-  setTimeout(() => {
-    // Fade in the fixed background layer
-    bgFixed.style.transition = 'opacity 0.9s ease';
+  // ── State ──
+  let isAnimating = false;
+  let currentCat = null;
+  let currentItemIdx = -1;
+  let lastOpenedCard = null;
+  const activePractices = loadActivePractices();
+
+  function practiceId(catKey, idx) {
+    return `${catKey}:${idx}`;
+  }
+
+  function loadActivePractices() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveActivePractices() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...activePractices]));
+    } catch {}
+    updateProgressUI();
+  }
+
+  function updateProgressUI() {
+    const total = CATEGORIES.reduce((acc, c) => acc + c.items.length, 0);
+    const countEl = document.getElementById('progressCount');
+    if (countEl) countEl.textContent = `${activePractices.size} / ${total}`;
+
+    // Refresh home card completion dots
+    CATEGORIES.forEach((cat) => {
+      const card = document.querySelector(`.card[data-key="${cat.key}"]`);
+      if (!card) return;
+      const dots = card.querySelectorAll('.card-dot');
+      cat.items.forEach((_, idx) => {
+        if (dots[idx]) dots[idx].classList.toggle('active', activePractices.has(practiceId(cat.key, idx)));
+      });
+    });
+  }
+
+  function iconMarkup(item) {
+    if (item.iconKey && PRACTICE_SVGS[item.iconKey]) return PRACTICE_SVGS[item.iconKey];
+    return `<span style="font-size:1.1rem">${item.icon || '✦'}</span>`;
+  }
+
+  // ── Build Home Gallery Cards ──
+  function buildCards() {
+    const grid = document.getElementById('cardGrid');
+    grid.innerHTML = '';
+
+    CATEGORIES.forEach((cat) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.key = cat.key;
+      card.style.setProperty('--card-rgb', cat.accentRgb || '214, 182, 118');
+
+      const dotsHTML = cat.items
+        .map((_, idx) => `<span class="card-dot${activePractices.has(practiceId(cat.key, idx)) ? ' active' : ''}"></span>`)
+        .join('');
+
+      card.innerHTML = `
+        <div class="card-bg-img"><img src="${cat.image}" alt="${cat.name}"></div>
+        <div class="card-sheen"></div>
+        <div class="card-scrim"></div>
+        <div class="card-top-badge">
+          <span class="card-num">${cat.num}</span>
+          <div class="card-dots">${dotsHTML}</div>
+        </div>
+        <div class="card-footer">
+          <h2 class="card-name">${cat.name}</h2>
+          <span class="card-sub">${cat.sub}</span>
+          <span class="card-cta">Izpētīt ceļu →</span>
+        </div>
+      `;
+
+      // Magnetic 3D tilt + specular sheen tracking
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 7.5;
+        const ry = (px - 0.5) * 9.0;
+        card.style.setProperty('--mx', `${px * 100}%`);
+        card.style.setProperty('--my', `${py * 100}%`);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+
+      card.addEventListener('click', (e) => openCat(cat.key, card, e));
+      grid.appendChild(card);
+    });
+  }
+
+  // ── Build Bottom Pillar Dock ──
+  function buildPillarDock() {
+    const dock = document.getElementById('pillarDock');
+    dock.innerHTML = '';
+    CATEGORIES.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dock-item';
+      btn.dataset.key = cat.key;
+      btn.innerHTML = `<span class="dock-num">${cat.num}</span><span>${cat.name}</span>`;
+      btn.addEventListener('click', () => switchPillar(cat.key));
+      dock.appendChild(btn);
+    });
+  }
+
+  function applyCategoryTheme(cat) {
+    const root = document.documentElement.style;
+    root.setProperty('--cat-accent', cat.accent || '#d6b676');
+    root.setProperty('--cat-rgb', cat.accentRgb || '214, 182, 118');
+    if (window.shaderLayer && window.shaderTints) {
+      const t = window.shaderTints[cat.key] || window.shaderTints.home;
+      window.shaderLayer.setTint(t[0], t[1], t[2]);
+    }
+    document.querySelectorAll('.dock-item').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.key === cat.key);
+    });
+  }
+
+  // ── Populate Category Screen & Constellation ──
+  function populateCatScreen(cat) {
+    currentCat = cat;
+    closePracticeSheet(false);
+    applyCategoryTheme(cat);
+
+    document.getElementById('catEyebrow').textContent = `${cat.num} — HUMAN UPGRADE`;
+    document.getElementById('catTitleLarge').textContent = cat.name;
+    document.getElementById('catDescLine').textContent = cat.sub;
+    document.getElementById('catTagline').textContent = cat.tagline || '';
+
+    const grid = document.getElementById('subGrid');
+    grid.innerHTML = '';
+
+    const count = cat.items.length;
+    const isDesktop = window.innerWidth > 820;
+    const radius = isDesktop ? Math.min(window.innerHeight * 0.295, window.innerWidth * 0.245, 272) : 0;
+
+    cat.items.forEach((item, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sub-card';
+      btn.dataset.idx = String(i);
+      const isActive = activePractices.has(practiceId(cat.key, i));
+      if (isActive) btn.classList.add('completed');
+
+      if (isDesktop) {
+        const angle = (-90 + (i * 360) / count) * (Math.PI / 180);
+        const bx = Math.cos(angle) * radius;
+        const by = Math.sin(angle) * radius;
+        btn.style.setProperty('--bx', `${bx.toFixed(1)}px`);
+        btn.style.setProperty('--by', `${by.toFixed(1)}px`);
+        btn.dataset.angle = String(angle);
+      }
+
+      btn.style.setProperty('--reveal-delay', `${0.06 + i * 0.065}s`);
+
+      btn.innerHTML = `
+        <span class="sub-icon-badge">${iconMarkup(item)}</span>
+        <span class="sub-meta">
+          <div class="sub-title">${item.title}</div>
+          <div class="sub-status">${isActive ? '✦ Aktīvā prakse' : 'Atvērt detaļas'}</div>
+        </span>
+      `;
+
+      btn.addEventListener('pointerenter', () => pointOrbitBeam(i));
+      btn.addEventListener('pointerleave', () => {
+        if (currentItemIdx >= 0) pointOrbitBeam(currentItemIdx);
+        else clearOrbitBeam();
+      });
+      btn.addEventListener('click', () => {
+        SoundFX.chime(440 + i * 44, 0.05, 0.22);
+        openPracticeSheet(i);
+      });
+
+      grid.appendChild(btn);
+    });
+  }
+
+  function layoutOrbitNodes() {
+    if (!currentCat || window.innerWidth <= 820) return;
+    const nodes = document.querySelectorAll('#subGrid .sub-card');
+    const radius = Math.min(window.innerHeight * 0.295, window.innerWidth * 0.245, 272);
+    nodes.forEach((node, i) => {
+      const angle = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
+      node.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
+      node.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
+    });
+    if (currentItemIdx >= 0) pointOrbitBeam(currentItemIdx);
+  }
+
+  function pointOrbitBeam(idx) {
+    const beam = document.getElementById('orbitBeam');
+    const pulse = document.getElementById('orbitPulse');
+    if (!beam || !pulse || !currentCat) return;
+    const count = currentCat.items.length;
+    const angle = (-90 + (idx * 360) / count) * (Math.PI / 180);
+    const svgRadius = 292;
+    const x2 = 400 + Math.cos(angle) * svgRadius;
+    const y2 = 400 + Math.sin(angle) * svgRadius;
+    beam.setAttribute('x2', x2.toFixed(1));
+    beam.setAttribute('y2', y2.toFixed(1));
+    beam.classList.add('active');
+    pulse.setAttribute('cx', x2.toFixed(1));
+    pulse.setAttribute('cy', y2.toFixed(1));
+    pulse.classList.add('active');
+  }
+
+  function clearOrbitBeam() {
+    const beam = document.getElementById('orbitBeam');
+    const pulse = document.getElementById('orbitPulse');
+    if (beam) beam.classList.remove('active');
+    if (pulse) pulse.classList.remove('active');
+  }
+
+  // ── Practice Focus Sheet ──
+  function openPracticeSheet(idx) {
+    if (!currentCat) return;
+    const item = currentCat.items[idx];
+    if (!item) return;
+
+    currentItemIdx = idx;
+    document.querySelectorAll('#subGrid .sub-card').forEach((n, i) => {
+      n.classList.toggle('selected', i === idx);
+    });
+    pointOrbitBeam(idx);
+
+    document.getElementById('sheetBadge').textContent = `${currentCat.num} · ${currentCat.name.toUpperCase()}`;
+    document.getElementById('sheetIconWrap').innerHTML = iconMarkup(item);
+    document.getElementById('sheetTitle').textContent = item.title;
+    document.getElementById('sheetDesc').textContent = item.desc;
+    document.getElementById('sheetPrompt').textContent = item.prompt || item.desc;
+    document.getElementById('sheetCounter').textContent = `${idx + 1} / ${currentCat.items.length}`;
+
+    refreshToggleBtn();
+
+    const sheet = document.getElementById('practiceSheet');
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.getElementById('catScreen').classList.add('sheet-open');
+  }
+
+  function closePracticeSheet(clearSelection = true) {
+    const sheet = document.getElementById('practiceSheet');
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.getElementById('catScreen').classList.remove('sheet-open');
+    if (clearSelection) {
+      currentItemIdx = -1;
+      document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.remove('selected'));
+      clearOrbitBeam();
+    }
+  }
+
+  function refreshToggleBtn() {
+    if (!currentCat || currentItemIdx < 0) return;
+    const isActive = activePractices.has(practiceId(currentCat.key, currentItemIdx));
+    const btn = document.getElementById('sheetToggleBtn');
+    const label = document.getElementById('sheetToggleLabel');
+    btn.classList.toggle('active', isActive);
+    label.textContent = isActive ? 'Aktīva Tava prakse (noņemt)' : 'Atzīmēt kā manu praksi';
+
+    // Update node card badge & status text
+    const card = document.querySelector(`#subGrid .sub-card[data-idx="${currentItemIdx}"]`);
+    if (card) {
+      card.classList.toggle('completed', isActive);
+      const st = card.querySelector('.sub-status');
+      if (st) st.textContent = isActive ? '✦ Aktīvā prakse' : 'Atvērt detaļas';
+    }
+  }
+
+  // ── Category Ambient Particles ──
+  function spawnCatParticles() {
+    const container = document.getElementById('catParticles');
+    container.innerHTML = '';
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      const roll = Math.random();
+      p.className = roll > 0.72 ? 'cp cp-gold' : roll > 0.4 ? 'cp cp-glow' : 'cp';
+      const sz = 1.5 + Math.random() * 3.5;
+      p.style.width = `${sz}px`;
+      p.style.height = `${sz}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.bottom = `${-10 - Math.random() * 20}%`;
+      const dur = 9 + Math.random() * 14;
+      p.style.animationDuration = `${dur}s`;
+      p.style.animationDelay = `${Math.random() * dur}s`;
+      p.style.setProperty('--cp-drift', `${(-40 + Math.random() * 80).toFixed(0)}px`);
+      container.appendChild(p);
+    }
+  }
+
+  // ── SILKY PORTAL DIVE OPEN (~760ms, Zero Black Gap) ──
+  function openCat(key, cardEl, ev) {
+    if (isAnimating) return;
+    const cat = CATEGORIES.find((c) => c.key === key);
+    if (!cat) return;
+
+    isAnimating = true;
+    lastOpenedCard = cardEl;
+    SoundFX.chime(392, 0.065, 0.34);
+
+    const rect = cardEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    if (window.shaderLayer && window.shaderLayer.triggerWarp) {
+      const cx = ev ? ev.clientX : rect.left + rect.width / 2;
+      const cy = ev ? ev.clientY : rect.top + rect.height / 2;
+      window.shaderLayer.triggerWarp(cx, cy);
+    }
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'zoom-backdrop';
+    document.body.appendChild(backdrop);
+
+    const clone = document.createElement('div');
+    clone.className = 'portal-clone';
+    clone.style.top = `${rect.top}px`;
+    clone.style.left = `${rect.left}px`;
+    clone.style.width = `${rect.width}px`;
+    clone.style.height = `${rect.height}px`;
+    clone.innerHTML = `<img src="${cat.image}" alt="${cat.name}">`;
+    document.body.appendChild(clone);
+
+    const scale = Math.max(vw / rect.width, vh / rect.height) * 1.04;
+    const endX = vw / 2 - (rect.left + rect.width / 2);
+    const endY = vh / 2 - (rect.top + rect.height / 2);
+
+    cardEl.style.opacity = '0';
+
+    const bgFixed = document.getElementById('catBgFixed');
+    bgFixed.style.backgroundImage = `url('${cat.bgImage || cat.image}')`;
     bgFixed.style.opacity = '1';
 
-    // Fade out clone simultaneously — long overlap = no flash
-    clone.style.transition = 'opacity 0.9s ease';
-    clone.style.opacity = '0';
-  }, 900); // starts while zoom (1.4s) is still running
+    populateCatScreen(cat);
+    spawnCatParticles();
 
-  // ─── 10. After crossfade settles, show catScreen overlay ───
-  setTimeout(() => {
-    activePortalClone = null;
-    catScreen.classList.add('visible');
+    const catScreen = document.getElementById('catScreen');
+    catScreen.classList.remove('visible');
+    catScreen.setAttribute('aria-hidden', 'false');
 
-    // Parallax: settle dust to slightly zoomed state
-    ambientDust.classList.remove('zooming');
-    ambientDust.classList.add('settled');
+    const ambientDust = document.getElementById('ambientDust');
+    ambientDust.classList.add('zooming');
+    document.querySelector('.home-wrap').classList.add('fading-out');
 
-    // Remove clone
-    setTimeout(() => clone.remove(), 400);
+    clone.offsetHeight; // force layout
 
-    // Stagger bubble bloom — cinematic, one by one
-    const subCards = catScreen.querySelectorAll('.sub-card');
-    const baseDelay = 0.8;
-    const stagger = 0.35; // generous gap between each bloom
-    subCards.forEach((sc, i) => {
-      sc.style.setProperty('--reveal-delay', (baseDelay + i * stagger) + 's');
-      sc.classList.add('sub-card-in');
-
-      // Add floating class after bloom completes (2s bloom duration)
-      const bloomDone = (baseDelay + i * stagger + 2.0) * 1000;
-      setTimeout(() => sc.classList.add('floating'), bloomDone);
+    backdrop.classList.add('active');
+    clone.style.transition = 'transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.5s ease';
+    requestAnimationFrame(() => {
+      clone.style.transform = `translate(${endX}px, ${endY}px) scale(${scale})`;
+      clone.style.borderRadius = '0px';
     });
 
-    // Clean up
-    const totalAnimTime = (baseDelay + subCards.length * stagger + 2.2) * 1000;
     setTimeout(() => {
+      catScreen.classList.add('visible');
+      ambientDust.classList.remove('zooming');
+      ambientDust.classList.add('settled');
+
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.add('in'));
+      });
+    }, 340);
+
+    setTimeout(() => {
+      clone.remove();
       backdrop.remove();
       document.getElementById('home').classList.add('off');
       isAnimating = false;
-    }, totalAnimTime);
+    }, 840);
+  }
 
-  }, 1500); // after crossfade (0.9s starting at 0.9s = done ~1.8s, show at 1.5s for overlap)
-}
+  // ── DIRECT PILLAR-TO-PILLAR GLIDE (~420ms) ──
+  function switchPillar(key) {
+    if (isAnimating || !currentCat || currentCat.key === key) return;
+    const cat = CATEGORIES.find((c) => c.key === key);
+    if (!cat) return;
 
-// ── REVERSE — GO HOME (cinematic) ──
-function goHome() {
-  if (isAnimating) return;
-  isAnimating = true;
-
-  const catScreen = document.getElementById('catScreen');
-  const homeScreen = document.getElementById('home');
-  const homeWrap = document.querySelector('.home-wrap');
-  const bgFixed = document.getElementById('catBgFixed');
-  const ambientDust = document.getElementById('ambientDust');
-
-  // ─── 1. Dissolve bubbles — staggered blur+fade, reverse order ───
-  const subCards = [...catScreen.querySelectorAll('.sub-card')].reverse();
-  const exitStagger = 0.1; // generous gap between each dissolve
-  subCards.forEach((sc, i) => {
-    sc.classList.remove('sub-card-in', 'floating');
-    sc.style.setProperty('--exit-delay', (i * exitStagger) + 's');
-    sc.classList.add('sub-card-out');
-  });
-
-  const bubblesGoneTime = subCards.length * (exitStagger * 1000) + 700 + 200;
-
-  // ─── 2. Start fading hero text while last bubbles dissolve ───
-  setTimeout(() => {
-    catScreen.classList.remove('visible');
-  }, bubblesGoneTime - 300); // overlap slightly for smooth feel
-
-  // ─── 3. Crossfade bgFixed to dark — smooth visual bridge ───
-  setTimeout(() => {
-    bgFixed.style.transition = 'opacity 0.8s ease';
-    bgFixed.style.opacity = '0';
-
-    // Reverse dust parallax — settle back to normal
-    ambientDust.classList.remove('zooming', 'settled');
-  }, bubblesGoneTime);
-
-  // ─── 4. After everything faded, restore home screen ───
-  setTimeout(() => {
-    catScreen.scrollTop = 0;
-
-    // Clear ambient particles
-    document.getElementById('catParticles').innerHTML = '';
-
-    // Reset shader tint to neutral
-    if (window.shaderLayer) {
-      window.shaderLayer.setTint(1, 1, 1);
+    isAnimating = true;
+    SoundFX.chime(440, 0.055, 0.28);
+    if (window.shaderLayer && window.shaderLayer.triggerWarp) {
+      window.shaderLayer.triggerWarp(window.innerWidth / 2, window.innerHeight / 2);
     }
 
-    // Clear fixed background layer fully
-    bgFixed.style.transition = '';
-    bgFixed.style.opacity = '';
-    bgFixed.style.backgroundImage = '';
-    bgFixed.style.backgroundColor = '';
+    const bgFixed = document.getElementById('catBgFixed');
+    bgFixed.style.opacity = '0.25';
 
-    homeScreen.classList.remove('off');
+    document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.remove('in'));
 
-    // Restore the card + home screen with smooth fade
-    if (lastOpenedCard) {
-      lastOpenedCard.style.opacity = '0';
-      lastOpenedCard.style.transform = 'scale(0.92)';
-      lastOpenedCard.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94)';
-    }
-
-    homeWrap.classList.remove('fading-out');
-    homeWrap.style.opacity = '0';
-    homeWrap.style.transition = 'opacity 0.7s ease';
-
-    // Trigger fade-in on next frame
-    requestAnimationFrame(() => {
-      homeWrap.style.opacity = '1';
-      if (lastOpenedCard) {
-        lastOpenedCard.style.opacity = '1';
-        lastOpenedCard.style.transform = '';
-      }
-    });
-
-    // Clean up inline styles after transitions complete
     setTimeout(() => {
-      homeWrap.style.transition = '';
-      homeWrap.style.opacity = '';
-      if (lastOpenedCard) {
-        lastOpenedCard.style.transition = '';
-        lastOpenedCard.style.transform = '';
+      const card = document.querySelector(`.card[data-key="${cat.key}"]`);
+      if (lastOpenedCard) lastOpenedCard.style.opacity = '';
+      if (card) {
+        lastOpenedCard = card;
+        card.style.opacity = '0';
       }
+      bgFixed.style.backgroundImage = `url('${cat.bgImage || cat.image}')`;
+      populateCatScreen(cat);
+      spawnCatParticles();
+      bgFixed.style.opacity = '1';
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.add('in'));
+      });
       isAnimating = false;
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 900);
-
-  }, bubblesGoneTime + 800); // wait for bgFixed fade + hero text fade
-}
-
-// ── Populate category screen ──
-function populateCatScreen(cat) {
-  document.getElementById('catEyebrow').textContent = cat.num + ' — HUMAN UPGRADE';
-  document.getElementById('catTitleLarge').textContent = cat.name;
-  document.getElementById('catDescLine').textContent = cat.sub;
-
-  const heroBg = document.getElementById('catHeroBg');
-  // For image cards: portal clone IS the background — hero-bg is just a subtle overlay
-  // For non-image cards: use a gradient as bg
-  heroBg.style.backgroundImage = '';
-  heroBg.style.background = '';
-  if (!cat.image) {
-    heroBg.style.background =
-      `radial-gradient(ellipse at 30% 60%, ${cat.bg}ff 0%, transparent 75%)`;
+    }, 240);
   }
 
-  const grid = document.getElementById('subGrid');
-  grid.innerHTML = '';
+  // ── REVERSE PORTAL DIVE HOME (~580ms, Zero Black Gap) ──
+  function goHome() {
+    if (isAnimating) return;
+    const catScreen = document.getElementById('catScreen');
+    if (!catScreen.classList.contains('visible')) return;
 
-  const count = cat.items.length;
-  const radius = 130; // px from center — fits mobile nicely
-  const angleOffset = -90; // start from top
+    isAnimating = true;
+    closePracticeSheet(true);
+    SoundFX.chime(330, 0.05, 0.28);
 
-  cat.items.forEach((item, i) => {
-    const sc = document.createElement('div');
-    sc.className = 'sub-card';
+    const homeScreen = document.getElementById('home');
+    const homeWrap = document.querySelector('.home-wrap');
+    const bgFixed = document.getElementById('catBgFixed');
+    const ambientDust = document.getElementById('ambientDust');
 
-    // ── Circular positioning ──
-    const angle = angleOffset + (i * 360 / count);
-    const rad = angle * Math.PI / 180;
-    const bx = Math.cos(rad) * radius;
-    const by = Math.sin(rad) * radius;
-    sc.style.setProperty('--bx', bx + 'px');
-    sc.style.setProperty('--by', by + 'px');
+    // Reveal home underneath before reverse portal starts
+    homeScreen.classList.remove('off');
+    homeWrap.classList.remove('fading-out');
 
-    // Vary sizes slightly
-    const sizes = [110, 105, 115, 108, 112, 100];
-    sc.style.setProperty('--bubble-size', (sizes[i % sizes.length]) + 'px');
+    const card = lastOpenedCard;
+    if (card && currentCat) {
+      const rect = card.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.max(vw / rect.width, vh / rect.height) * 1.04;
+      const startX = vw / 2 - (rect.left + rect.width / 2);
+      const startY = vh / 2 - (rect.top + rect.height / 2);
 
-    // Category-themed neon glow — bright + dim versions
-    const glowColors = {
-      spiritual:    { bright: 'rgba(60,120,220,0.35)',  dim: 'rgba(60,120,220,0.12)' },
-      emotional:    { bright: 'rgba(160,80,220,0.35)',  dim: 'rgba(160,80,220,0.12)' },
-      intellectual: { bright: 'rgba(50,180,100,0.35)',  dim: 'rgba(50,180,100,0.12)' },
-      physical:     { bright: 'rgba(200,60,60,0.35)',   dim: 'rgba(200,60,60,0.12)' }
-    };
-    const colors = glowColors[cat.key] || { bright: 'rgba(255,255,255,0.1)', dim: 'rgba(255,255,255,0.04)' };
-    sc.style.setProperty('--bubble-glow', colors.bright);
-    sc.style.setProperty('--bubble-glow-dim', colors.dim);
+      const clone = document.createElement('div');
+      clone.className = 'portal-clone';
+      clone.style.top = `${rect.top}px`;
+      clone.style.left = `${rect.left}px`;
+      clone.style.width = `${rect.width}px`;
+      clone.style.height = `${rect.height}px`;
+      clone.style.borderRadius = '0px';
+      clone.style.transform = `translate(${startX}px, ${startY}px) scale(${scale})`;
+      clone.innerHTML = `<img src="${currentCat.image}" alt="${currentCat.name}">`;
+      document.body.appendChild(clone);
 
-    // ── Unique pulse timing per bubble — asynchronous, organic ──
-    sc.style.setProperty('--pulse-dur', (3 + Math.random() * 4) + 's');
-    sc.style.setProperty('--pulse-delay', (Math.random() * 3) + 's');
+      catScreen.classList.remove('visible');
+      catScreen.setAttribute('aria-hidden', 'true');
+      bgFixed.style.opacity = '0';
 
-    // ── Floating animation params (each bubble unique) ──
-    sc.style.setProperty('--float-dur', (4 + Math.random() * 3) + 's');
-    sc.style.setProperty('--float-delay', (2 + i * 0.3) + 's');
-    sc.style.setProperty('--float-y', (-5 - Math.random() * 8) + 'px');
+      clone.offsetHeight;
+      clone.style.transition = 'transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.45s ease, opacity 0.25s ease';
+      requestAnimationFrame(() => {
+        clone.style.transform = 'translate(0px, 0px) scale(1)';
+        clone.style.borderRadius = '22px';
+      });
 
-    // ── Breathing animation params — desynchronized for organic feel ──
-    sc.style.setProperty('--breathe-dur', (4 + Math.random() * 4) + 's');
-    sc.style.setProperty('--breathe-delay', (Math.random() * 3) + 's');
+      setTimeout(() => {
+        card.style.opacity = '1';
+        clone.style.opacity = '0';
+      }, 430);
 
-    // Icon can be emoji OR image path (starts with "images/")
-    const iconHTML = item.icon && item.icon.startsWith('images/')
-      ? `<img class="sub-icon-img" src="${item.icon}" alt="${item.title}">`
-      : item.icon || '✨';
-    sc.innerHTML = `
-      <span class="sub-icon">${iconHTML}</span>
-      <div class="sub-title">${item.title}</div>`;
-    grid.appendChild(sc);
-  });
-}
-
-// ── Ambient particles for category screen (infinite loop) ──
-function spawnCatParticles(catKey) {
-  const container = document.getElementById('catParticles');
-  container.innerHTML = '';
-
-  // Category glow colors for some particles
-  const glowColors = {
-    spiritual:    'rgba(80,140,240,0.2)',
-    emotional:    'rgba(180,100,240,0.2)',
-    intellectual: 'rgba(70,200,120,0.2)',
-    physical:     'rgba(220,80,80,0.2)'
-  };
-  container.style.setProperty('--cat-glow-color', glowColors[catKey] || 'rgba(255,255,255,0.15)');
-
-  const count = 45; // dense ambient field
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('div');
-
-    // Mix of types: plain white, gold, and category-colored
-    const roll = Math.random();
-    if (roll > 0.75) {
-      p.className = 'cp cp-gold';
-    } else if (roll > 0.5) {
-      p.className = 'cp cp-glow';
+      setTimeout(() => {
+        clone.remove();
+        document.getElementById('catParticles').innerHTML = '';
+        ambientDust.classList.remove('zooming', 'settled');
+        if (window.shaderLayer && window.shaderTints) {
+          const t = window.shaderTints.home;
+          window.shaderLayer.setTint(t[0], t[1], t[2]);
+        }
+        currentCat = null;
+        isAnimating = false;
+      }, 620);
     } else {
-      p.className = 'cp';
+      catScreen.classList.remove('visible');
+      isAnimating = false;
     }
-
-    // Bigger particles — mix of tiny sparkles and larger orbs
-    const size = 1.5 + Math.random() * 4.5; // up to 6px
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.left = (Math.random() * 100) + '%';
-    p.style.bottom = (-10 - Math.random() * 30) + '%';
-
-    // Each particle has unique timing — staggered start creates endless stream
-    const duration = 8 + Math.random() * 14; // 8-22s — slightly faster
-    p.style.animationDuration = duration + 's';
-    p.style.animationDelay = (Math.random() * duration) + 's';
-
-    // Horizontal drift — some go left, some right
-    const drift = -50 + Math.random() * 100;
-    p.style.setProperty('--cp-drift', drift + 'px');
-
-    container.appendChild(p);
   }
-}
 
-// ── Floating particles for cards ──
-function spawnParticles() {
-  document.querySelectorAll('.card-particles').forEach(container => {
-    // Create 5-7 particles per card
-    const count = 5 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < count; i++) {
+  // ── Subtle Background Parallax on Sanctuary View ──
+  window.addEventListener('pointermove', (e) => {
+    if (!currentCat || window.innerWidth <= 820) return;
+    const bgFixed = document.getElementById('catBgFixed');
+    if (!bgFixed) return;
+    const dx = ((e.clientX / window.innerWidth) - 0.5) * -18;
+    const dy = ((e.clientY / window.innerHeight) - 0.5) * -14;
+    bgFixed.style.setProperty('--px', `${dx.toFixed(1)}px`);
+    bgFixed.style.setProperty('--py', `${dy.toFixed(1)}px`);
+  }, { passive: true });
+
+  // ── Ambient Dust Spawner ──
+  function spawnAmbientDust() {
+    const container = document.getElementById('ambientDust');
+    for (let i = 0; i < 32; i++) {
       const p = document.createElement('div');
-      const isGold = Math.random() > 0.6;
-      p.className = 'p' + (isGold ? ' p-gold' : '');
-      const size = 1.5 + Math.random() * 2.5;
-      p.style.width = size + 'px';
-      p.style.height = size + 'px';
-      p.style.left = (10 + Math.random() * 80) + '%';
-      p.style.bottom = (-10 + Math.random() * 20) + '%';
-      p.style.animationDuration = (6 + Math.random() * 8) + 's';
-      p.style.animationDelay = (Math.random() * 10) + 's';
+      const roll = Math.random();
+      p.className = roll > 0.8 ? 'ad ad-gold' : roll > 0.45 ? 'ad ad-dim' : 'ad';
+      const size = 1 + Math.random() * 2.4;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.bottom = `${-10 - Math.random() * 15}%`;
+      const dur = 16 + Math.random() * 18;
+      p.style.animationDuration = `${dur}s`;
+      p.style.animationDelay = `${Math.random() * dur}s`;
+      p.style.setProperty('--ad-drift', `${(-28 + Math.random() * 56).toFixed(0)}px`);
+      p.style.setProperty('--ad-peak', (0.28 + Math.random() * 0.45).toFixed(2));
       container.appendChild(p);
     }
-  });
-}
-
-// ── Preload ALL images — returns a Promise that resolves when done ──
-function preloadImages() {
-  const promises = [];
-
-  CATEGORIES.forEach(cat => {
-    if (cat.image) {
-      promises.push(new Promise((resolve) => {
-        const img = new Image();
-        img.onload = resolve;
-        img.onerror = resolve; // don't block on missing images
-        img.src = cat.image;
-      }));
-    }
-    if (cat.bgImage) {
-      promises.push(new Promise((resolve) => {
-        const bg = new Image();
-        bg.onload = resolve;
-        bg.onerror = resolve;
-        bg.src = cat.bgImage;
-      }));
-    }
-  });
-
-  return Promise.all(promises);
-}
-
-// ── Loading screen — wait for images + fonts, then reveal ──
-function initLoader() {
-  const loader = document.getElementById('loaderScreen');
-  const minTime = 1500; // minimum display time (ms) — let the animation be seen
-  const start = Date.now();
-
-  // Wait for: images + fonts + minimum time
-  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-
-  Promise.all([preloadImages(), fontsReady]).then(() => {
-    const elapsed = Date.now() - start;
-    const remaining = Math.max(0, minTime - elapsed);
-
-    setTimeout(() => {
-      loader.classList.add('fade-out');
-      // Remove from DOM after fade completes
-      setTimeout(() => loader.remove(), 1100);
-    }, remaining);
-  });
-}
-
-// ── Persistent ambient dust — spawned once, runs forever ──
-function spawnAmbientDust() {
-  const container = document.getElementById('ambientDust');
-  const count = 35;
-
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('div');
-
-    // Mix: mostly dim white, some brighter, some gold
-    const roll = Math.random();
-    if (roll > 0.85) {
-      p.className = 'ad ad-gold';
-    } else if (roll > 0.5) {
-      p.className = 'ad ad-dim';
-    } else {
-      p.className = 'ad';
-    }
-
-    // Size: tiny to small
-    const size = 1 + Math.random() * 2.5;
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-
-    // Random horizontal start
-    p.style.left = (Math.random() * 100) + '%';
-    // Start scattered across full height (not just bottom)
-    p.style.bottom = (-20 - Math.random() * 10) + '%';
-
-    // Slow, meditative pace — 15-35 seconds to cross screen
-    const duration = 15 + Math.random() * 20;
-    p.style.animationDuration = duration + 's';
-    // Stagger so they're spread across the cycle from the start
-    p.style.animationDelay = (Math.random() * duration) + 's';
-
-    // Gentle horizontal drift
-    const drift = -30 + Math.random() * 60;
-    p.style.setProperty('--ad-drift', drift + 'px');
-
-    // Vary peak opacity per particle
-    const peak = 0.3 + Math.random() * 0.5;
-    p.style.setProperty('--ad-peak', peak);
-
-    container.appendChild(p);
   }
-}
 
-// ── Init ──
-buildCards();
-spawnParticles();
-spawnAmbientDust();
-initLoader();
-document.getElementById('backBtn').addEventListener('click', goHome);
+  // ── Preloader (fast, crisp, max 700ms once ready) ──
+  function initLoader() {
+    const loader = document.getElementById('loaderScreen');
+    const start = Date.now();
+    const imgPromises = CATEGORIES.map((cat) => new Promise((res) => {
+      const img = new Image();
+      img.onload = res;
+      img.onerror = res;
+      img.src = cat.image;
+    }));
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+
+    Promise.all([...imgPromises, fontsReady]).then(() => {
+      const wait = Math.max(0, 320 - (Date.now() - start));
+      setTimeout(() => {
+        loader.classList.add('fade-out');
+        setTimeout(() => loader.remove(), 650);
+      }, wait);
+    });
+  }
+
+  // ── Bind Controls & Keyboard Navigation ──
+  document.getElementById('backBtn').addEventListener('click', goHome);
+  document.getElementById('brandHomeBtn').addEventListener('click', goHome);
+  document.getElementById('sheetClose').addEventListener('click', () => closePracticeSheet(true));
+
+  document.getElementById('sheetToggleBtn').addEventListener('click', () => {
+    if (!currentCat || currentItemIdx < 0) return;
+    const id = practiceId(currentCat.key, currentItemIdx);
+    if (activePractices.has(id)) {
+      activePractices.delete(id);
+      SoundFX.chime(330, 0.04, 0.18);
+    } else {
+      activePractices.add(id);
+      SoundFX.chime(587.3, 0.06, 0.28);
+    }
+    saveActivePractices();
+    refreshToggleBtn();
+  });
+
+  document.getElementById('sheetPrev').addEventListener('click', () => {
+    if (!currentCat) return;
+    const next = (currentItemIdx - 1 + currentCat.items.length) % currentCat.items.length;
+    SoundFX.chime(440, 0.04, 0.18);
+    openPracticeSheet(next);
+  });
+
+  document.getElementById('sheetNext').addEventListener('click', () => {
+    if (!currentCat) return;
+    const next = (currentItemIdx + 1) % currentCat.items.length;
+    SoundFX.chime(493.8, 0.04, 0.18);
+    openPracticeSheet(next);
+  });
+
+  document.getElementById('soundBtn').addEventListener('click', () => {
+    const on = SoundFX.toggle();
+    const btn = document.getElementById('soundBtn');
+    const icon = document.getElementById('soundIcon');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    icon.textContent = on ? '🔊' : '🔇';
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const sheet = document.getElementById('practiceSheet');
+    const sheetOpen = sheet.classList.contains('open');
+    if (e.key === 'Escape') {
+      if (sheetOpen) closePracticeSheet(true);
+      else goHome();
+    } else if (e.key === 'ArrowRight' && sheetOpen && currentCat) {
+      openPracticeSheet((currentItemIdx + 1) % currentCat.items.length);
+    } else if (e.key === 'ArrowLeft' && sheetOpen && currentCat) {
+      openPracticeSheet((currentItemIdx - 1 + currentCat.items.length) % currentCat.items.length);
+    }
+  });
+
+  window.addEventListener('resize', layoutOrbitNodes);
+
+  // ── Init ──
+  buildCards();
+  buildPillarDock();
+  updateProgressUI();
+  spawnAmbientDust();
+  initLoader();
+})();

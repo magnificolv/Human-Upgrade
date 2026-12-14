@@ -2,63 +2,132 @@
 <html lang="lv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05060a">
   <title>Human Upgrade — Izaugšanas ceļš</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400;500&family=Jost:wght@200;300;400&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ── LOADING SCREEN — elegant preloader ── -->
-  <div class="loader-screen" id="loaderScreen">
+  <!-- Minimalist Preloader -->
+  <div class="loader-screen" id="loaderScreen" aria-hidden="true">
     <div class="loader-content">
       <div class="loader-ring">
         <div class="loader-ring-inner"></div>
       </div>
       <div class="loader-text">
         <span class="loader-title">Human Upgrade</span>
-        <span class="loader-sub">Sagatavo pieredzi...</span>
+        <span class="loader-sub">Sagatavo telpu...</span>
       </div>
     </div>
   </div>
 
-  <!-- GLSL Shader layer — flowing fluid noise + touch ripples (GPU) -->
-  <canvas class="shader-canvas" id="shaderCanvas"></canvas>
+  <!-- Interactive GPU WebGL Atmospheric Layer -->
+  <canvas class="shader-canvas" id="shaderCanvas" aria-hidden="true"></canvas>
 
-  <!-- Persistent ambient dust — always on, never stops -->
-  <div class="ambient-dust" id="ambientDust"></div>
+  <!-- Subtle Persistent Ambient Dust -->
+  <div class="ambient-dust" id="ambientDust" aria-hidden="true"></div>
 
-  <div class="screen" id="home">
-    <div class="home-wrap">
-      <span class="eyebrow">HUMAN UPGRADE</span>
-      <div>
-        <h1 class="hero-title">Izaugšanas<br><em>ceļš</em></h1>
+  <!-- Minimalist Top Chrome -->
+  <header class="top-chrome" id="topChrome">
+    <button class="brand-chip" id="brandHomeBtn" type="button" title="Uz sākumu">
+      <span class="brand-star">✦</span>
+      <span>HUMAN UPGRADE</span>
+    </button>
+    <div class="top-actions">
+      <div class="progress-pill" id="progressPill" title="Atzīmētās prakses">
+        <span class="progress-dot"></span>
+        <span id="progressCount">0 / 24</span>
       </div>
-      <div class="divider"></div>
-      <div class="card-grid" id="cardGrid"></div>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" title="Ieslēgt / izslēgt maigu skaņas reakciju">
+        <span id="soundIcon">🔇</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HOME SCREEN: 4-Column Monolith Gallery -->
+  <main class="screen" id="home">
+    <div class="home-wrap">
+      <div class="home-header">
+        <span class="eyebrow">HUMAN UPGRADE · 2026</span>
+        <h1 class="hero-title">Izaugšanas <em>ceļš</em></h1>
+        <div class="divider"></div>
+      </div>
+
+      <section class="card-grid" id="cardGrid" aria-label="Izaugšanas virzieni"></section>
+
       <p class="hero-sub">IZVĒLIES SAVU CEĻU</p>
     </div>
-  </div>
+  </main>
 
-  <div class="screen" id="catScreen">
+  <!-- CATEGORY SANCTUARY SCREEN -->
+  <section class="screen" id="catScreen" aria-hidden="true">
     <div class="cat-bg-fixed" id="catBgFixed"></div>
-    <div class="cat-particles" id="catParticles"></div>
-    <button class="back-btn" id="backBtn">← ATPAKAĻ</button>
-    <div class="cat-hero">
-      <div class="cat-hero-bg" id="catHeroBg"></div>
+    <div class="cat-scrim"></div>
+    <div class="cat-particles" id="catParticles" aria-hidden="true"></div>
+
+    <div class="cat-top">
+      <button class="back-btn" id="backBtn" type="button">
+        <span class="back-arrow">←</span>
+        <span>ATPAKAĻ</span>
+      </button>
+
       <div class="cat-hero-text">
         <div class="cat-eyebrow" id="catEyebrow"></div>
         <h2 class="cat-title-large" id="catTitleLarge"></h2>
+        <div class="cat-hairline"></div>
         <p class="cat-desc-line" id="catDescLine"></p>
+        <p class="cat-tagline" id="catTagline"></p>
       </div>
     </div>
-    <div class="sub-grid" id="subGrid"></div>
-    <p class="scroll-hint">↑ vilkt uz augšu</p>
-  </div>
+
+    <!-- Interactive Sacred-Geometry Orbit & Constellation Nodes -->
+    <div class="constellation-stage" id="constellationStage">
+      <svg class="orbit-svg" id="orbitSvg" viewBox="0 0 800 800" aria-hidden="true">
+        <circle class="orbit-ring-outer" cx="400" cy="400" r="292" />
+        <circle class="orbit-ring-dashed" cx="400" cy="400" r="236" />
+        <circle class="orbit-ring-inner" cx="400" cy="400" r="142" />
+        <line class="orbit-axis" x1="400" y1="86" x2="400" y2="714" />
+        <line class="orbit-axis" x1="86" y1="400" x2="714" y2="400" />
+        <line class="orbit-beam" id="orbitBeam" x1="400" y1="400" x2="400" y2="400" />
+        <circle class="orbit-pulse" id="orbitPulse" cx="400" cy="400" r="5" />
+      </svg>
+      <div class="sub-grid" id="subGrid"></div>
+    </div>
+
+    <!-- Interactive Practice Focus Sheet -->
+    <aside class="practice-sheet" id="practiceSheet" aria-hidden="true" role="dialog" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <span class="sheet-badge" id="sheetBadge">01 · SPIRITUAL</span>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="Aizvērt">✕</button>
+      </div>
+      <div class="sheet-icon-wrap" id="sheetIconWrap"></div>
+      <h3 class="sheet-title" id="sheetTitle"></h3>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <div class="sheet-prompt-box">
+        <span class="sheet-prompt-label">DIENAS IELŪGUMS</span>
+        <p class="sheet-prompt" id="sheetPrompt"></p>
+      </div>
+      <button class="sheet-toggle" id="sheetToggleBtn" type="button">
+        <span class="toggle-star">✦</span>
+        <span id="sheetToggleLabel">Atzīmēt kā manu praksi</span>
+      </button>
+      <div class="sheet-nav">
+        <button class="sheet-nav-btn" id="sheetPrev" type="button" aria-label="Iepriekšējā prakse">← Iepriekšējā</button>
+        <span class="sheet-counter" id="sheetCounter">1 / 6</span>
+        <button class="sheet-nav-btn" id="sheetNext" type="button" aria-label="Nākamā prakse">Nākamā →</button>
+      </div>
+    </aside>
+
+    <!-- Bottom Pillar Switcher Dock -->
+    <nav class="pillar-dock" id="pillarDock" aria-label="Pārslēgt virzienu"></nav>
+  </section>
 
   <script src="data/content.js"></script>
-  <script src="js/app.js"></script>
   <script src="js/shader.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
