@@ -8,6 +8,7 @@
   'use strict';
 
   const STORAGE_KEY = 'human_upgrade_active_v1';
+  const BUBBLE_SIZES = [128, 122, 134, 126, 130, 124];
 
   // ── 24 Bespoke Thin-Stroke (1.35px) SVG Icons ──
   const PRACTICE_SVGS = {
@@ -139,20 +140,42 @@
 
   function revealBubblesWithFloat() {
     const token = ++constellationToken;
-    const nodes = document.querySelectorAll('#subGrid .sub-card');
-    nodes.forEach((n) => {
-      n.classList.remove('floating', 'in');
-      void n.offsetWidth;
-      n.classList.add('in');
+    const slots = document.querySelectorAll('#subGrid .sub-slot');
+
+    const settleSlot = (slot) => {
+      if (token !== constellationToken || slot.classList.contains('leaving') || slot.classList.contains('settled')) {
+        return;
+      }
+      slot.classList.remove('in');
+      slot.classList.add('settled', 'interactive', 'floating');
+    };
+
+    slots.forEach((slot, i) => {
+      slot.classList.remove('floating', 'settled', 'interactive', 'leaving', 'in');
+      void slot.offsetWidth;
+
+      const onEnd = (e) => {
+        if (e.target !== slot) return;
+        if (e.animationName !== 'bubbleEmerge' && e.animationName !== 'bubbleEmergeMobile') return;
+        slot.removeEventListener('animationend', onEnd);
+        settleSlot(slot);
+      };
+      slot.addEventListener('animationend', onEnd);
+      slot.classList.add('in');
+
+      // Enable hover/click as soon as this bubble reaches its orbit
+      const revealDelayMs = (0.10 + i * 0.11) * 1000;
+      setTimeout(() => {
+        if (token !== constellationToken || slot.classList.contains('leaving')) return;
+        slot.classList.add('interactive');
+      }, revealDelayMs + 520);
     });
-    const maxFinishMs = 1750;
+
+    // Safety fallback if animationend does not fire (e.g. background tab or reduced motion)
+    const maxFinishMs = Math.ceil((0.10 + Math.max(0, slots.length - 1) * 0.11 + 0.92) * 1000) + 280;
     setTimeout(() => {
       if (token !== constellationToken) return;
-      nodes.forEach((n) => {
-        if (!n.classList.contains('in')) return;
-        n.classList.remove('in');
-        n.classList.add('floating');
-      });
+      slots.forEach(settleSlot);
     }, maxFinishMs);
   }
 
@@ -252,9 +275,15 @@
     const count = cat.items.length;
     const isDesktop = window.innerWidth > 820;
     const radius = isDesktop ? Math.min(window.innerHeight * 0.32, window.innerWidth * 0.255, 290) : 0;
-    const bubbleSizes = [128, 122, 134, 126, 130, 124];
 
     cat.items.forEach((item, i) => {
+      const slot = document.createElement('div');
+      slot.className = 'sub-slot';
+      slot.dataset.idx = String(i);
+
+      const floatWrap = document.createElement('div');
+      floatWrap.className = 'sub-float';
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sub-card';
@@ -262,21 +291,20 @@
       const isActive = activePractices.has(practiceId(cat.key, i));
       if (isActive) btn.classList.add('completed');
 
+      slot.style.setProperty('--bubble-size', `${BUBBLE_SIZES[i % BUBBLE_SIZES.length]}px`);
       if (isDesktop) {
         const angle = (-90 + (i * 360) / count) * (Math.PI / 180);
         const bx = Math.cos(angle) * radius;
         const by = Math.sin(angle) * radius;
-        btn.style.setProperty('--bx', `${bx.toFixed(1)}px`);
-        btn.style.setProperty('--by', `${by.toFixed(1)}px`);
-        btn.style.setProperty('--bubble-size', `${bubbleSizes[i % bubbleSizes.length]}px`);
-        btn.dataset.angle = String(angle);
+        slot.style.setProperty('--bx', `${bx.toFixed(1)}px`);
+        slot.style.setProperty('--by', `${by.toFixed(1)}px`);
+        slot.dataset.angle = String(angle);
       }
 
-      btn.style.setProperty('--reveal-delay', `${0.10 + i * 0.11}s`);
-      btn.style.setProperty('--float-dur', `${(5.2 + (i % 3) * 1.1).toFixed(1)}s`);
-      btn.style.setProperty('--float-delay', `${(i * 0.45).toFixed(2)}s`);
-      btn.style.setProperty('--float-x', `${(i % 2 === 0 ? 4 : -4)}px`);
-      btn.style.setProperty('--float-y', `${(-6 - (i % 3) * 2)}px`);
+      slot.style.setProperty('--reveal-delay', `${(0.10 + i * 0.11).toFixed(2)}s`);
+      slot.style.setProperty('--float-dur', `${(5.2 + (i % 3) * 1.1).toFixed(1)}s`);
+      slot.style.setProperty('--float-x', `${(i % 2 === 0 ? 4 : -4)}px`);
+      slot.style.setProperty('--float-y', `${(-6 - (i % 3) * 2)}px`);
 
       btn.innerHTML = `
         ${iconMarkup(item, 42)}
@@ -294,18 +322,21 @@
         openPracticeSheet(i);
       });
 
-      grid.appendChild(btn);
+      floatWrap.appendChild(btn);
+      slot.appendChild(floatWrap);
+      grid.appendChild(slot);
     });
   }
 
   function layoutOrbitNodes() {
     if (!currentCat || window.innerWidth <= 820) return;
-    const nodes = document.querySelectorAll('#subGrid .sub-card');
+    const slots = document.querySelectorAll('#subGrid .sub-slot');
     const radius = Math.min(window.innerHeight * 0.32, window.innerWidth * 0.255, 290);
-    nodes.forEach((node, i) => {
-      const angle = (-90 + (i * 360) / nodes.length) * (Math.PI / 180);
-      node.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
-      node.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
+    slots.forEach((slot, i) => {
+      const angle = (-90 + (i * 360) / slots.length) * (Math.PI / 180);
+      slot.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
+      slot.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
+      slot.style.setProperty('--bubble-size', `${BUBBLE_SIZES[i % BUBBLE_SIZES.length]}px`);
     });
     if (currentItemIdx >= 0) pointOrbitBeam(currentItemIdx);
   }
@@ -341,6 +372,9 @@
     if (!item) return;
 
     currentItemIdx = idx;
+    document.querySelectorAll('#subGrid .sub-slot').forEach((slot, i) => {
+      slot.classList.toggle('is-selected', i === idx);
+    });
     document.querySelectorAll('#subGrid .sub-card').forEach((n, i) => {
       n.classList.toggle('selected', i === idx);
     });
@@ -368,6 +402,7 @@
     document.getElementById('catScreen').classList.remove('sheet-open');
     if (clearSelection) {
       currentItemIdx = -1;
+      document.querySelectorAll('#subGrid .sub-slot').forEach((slot) => slot.classList.remove('is-selected'));
       document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.remove('selected'));
       clearOrbitBeam();
     }
@@ -511,7 +546,11 @@
     const bgFixed = document.getElementById('catBgFixed');
     bgFixed.style.opacity = '0.25';
 
-    document.querySelectorAll('#subGrid .sub-card').forEach((n) => n.classList.remove('in', 'floating'));
+    constellationToken++;
+    document.querySelectorAll('#subGrid .sub-slot').forEach((slot) => {
+      slot.classList.add('leaving');
+      slot.classList.remove('interactive');
+    });
 
     setTimeout(() => {
       const card = document.querySelector(`.card[data-key="${cat.key}"]`);
@@ -539,6 +578,7 @@
     if (!catScreen.classList.contains('visible')) return;
 
     isAnimating = true;
+    constellationToken++;
     closePracticeSheet(true);
     SoundFX.chime(330, 0.05, 0.28);
 

@@ -812,13 +812,67 @@ button {
   height: 0;
 }
 
-.sub-card {
+/* Layer 1: Orbit position & entrance emergence (never affected by hover/float) */
+.sub-slot {
   position: absolute;
   top: 0;
   left: 0;
-  pointer-events: auto;
   width: var(--bubble-size, 128px);
   height: var(--bubble-size, 128px);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(calc(-50% + var(--bx, 0px) * 0.18), calc(-50% + var(--by, 0px) * 0.18 + 22px), 0) scale(0.18);
+  will-change: transform;
+}
+
+.sub-slot.in {
+  animation: bubbleEmerge 0.92s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) both;
+}
+
+.sub-slot.settled {
+  pointer-events: auto;
+  transform: translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px)), 0) scale(1);
+}
+
+.sub-slot.interactive {
+  pointer-events: auto;
+}
+
+.sub-slot.leaving {
+  pointer-events: none;
+}
+
+.sub-slot.leaving .sub-float {
+  animation-play-state: paused;
+}
+
+.sub-slot:hover,
+.sub-slot.is-selected {
+  z-index: 6;
+}
+
+/* Layer 2: Continuous gentle ambient float (pauses seamlessly on hover/select) */
+.sub-float {
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform;
+}
+
+.sub-slot.floating .sub-float {
+  animation: bubbleFloat var(--float-dur, 6.2s) ease-in-out 0s infinite alternate;
+}
+
+.sub-slot:hover .sub-float,
+.sub-slot.is-selected .sub-float {
+  animation-play-state: paused;
+}
+
+/* Layer 3: Translucent glass bubble & interactive hover/selected lift */
+.sub-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
   padding: 12px 10px;
   border-radius: 50%;
   background: radial-gradient(
@@ -845,12 +899,28 @@ button {
   cursor: pointer;
   opacity: 0;
   overflow: visible;
-  transform: translate(calc(-50% + var(--bx, 0px) * 0.18), calc(-50% + var(--by, 0px) * 0.18 + 22px)) scale(0.18);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
+    transform 0.34s var(--ease-lux),
     border-color 0.28s ease,
     background 0.28s ease,
-    box-shadow 0.32s ease;
-  will-change: transform, opacity, filter;
+    box-shadow 0.32s ease,
+    opacity 0.22s ease;
+  will-change: transform;
+}
+
+.sub-slot.in .sub-card {
+  animation: bubbleRevealVisual 0.62s var(--ease-lux) var(--reveal-delay, 0s) both;
+}
+
+.sub-slot.settled .sub-card {
+  opacity: 1;
+  filter: none;
+}
+
+.sub-slot.leaving .sub-card {
+  opacity: 0;
+  transform: scale(0.88);
 }
 
 /* Soap-bubble glossy upper highlight crescent */
@@ -881,20 +951,8 @@ button {
   pointer-events: none;
 }
 
-.sub-card.in {
-  animation: bubbleEmerge 0.92s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) forwards;
-}
-
-.sub-card.floating {
-  opacity: 1;
-  animation: bubbleFloat var(--float-dur, 6.2s) ease-in-out var(--float-delay, 0s) infinite alternate;
-}
-
 .sub-card:hover,
 .sub-card.selected {
-  animation: none;
-  opacity: 1;
-  filter: blur(0px);
   border-color: rgba(255, 255, 255, 0.65);
   background: radial-gradient(
     circle at 30% 20%,
@@ -908,9 +966,7 @@ button {
     inset 0 -10px 24px rgba(var(--cat-rgb), 0.36),
     0 20px 48px rgba(0, 0, 0, 0.52),
     0 0 36px rgba(var(--cat-rgb), 0.42);
-  transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px) - 6px)) scale(1.09);
-  transition: transform 0.34s var(--ease-lux), border-color 0.25s ease, box-shadow 0.3s ease;
-  z-index: 6;
+  transform: translate3d(0, -4px, 0) scale(1.09);
 }
 
 .sub-card:hover .bubble-icon-img,
@@ -929,28 +985,33 @@ button {
 
 @keyframes bubbleEmerge {
   0% {
-    opacity: 0;
-    filter: blur(14px);
-    transform: translate(calc(-50% + var(--bx, 0px) * 0.18), calc(-50% + var(--by, 0px) * 0.18 + 22px)) scale(0.18);
+    transform: translate3d(calc(-50% + var(--bx, 0px) * 0.18), calc(-50% + var(--by, 0px) * 0.18 + 22px), 0) scale(0.18);
   }
   62% {
-    opacity: 1;
-    filter: blur(0px);
-    transform: translate(calc(-50% + var(--bx, 0px) * 1.05), calc(-50% + var(--by, 0px) * 1.05 - 3px)) scale(1.08);
+    transform: translate3d(calc(-50% + var(--bx, 0px) * 1.05), calc(-50% + var(--by, 0px) * 1.05 - 3px), 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px)), 0) scale(1);
+  }
+}
+
+@keyframes bubbleRevealVisual {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
   }
   100% {
     opacity: 1;
-    filter: blur(0px);
-    transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px))) scale(1);
+    filter: none;
   }
 }
 
 @keyframes bubbleFloat {
   0% {
-    transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px))) scale(1);
+    transform: translate3d(0px, 0px, 0) scale(1);
   }
   100% {
-    transform: translate(calc(-50% + var(--bx, 0px) + var(--float-x, 3px)), calc(-50% + var(--by, 0px) + var(--float-y, -7px))) scale(1.028);
+    transform: translate3d(var(--float-x, 3px), var(--float-y, -7px), 0) scale(1.028);
   }
 }
 
@@ -1305,39 +1366,41 @@ button {
     gap: 16px 12px;
   }
 
-  .sub-card {
+  .sub-slot {
     position: relative;
+    top: auto;
+    left: auto;
     width: 132px;
     height: 132px;
-    padding: 12px 10px;
-    transform: translateY(16px) scale(0.75);
-    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.75);
   }
 
-  .sub-card.in {
-    animation: bubbleEmergeMobile 0.65s var(--ease-lux) var(--reveal-delay, 0s) forwards;
+  .sub-slot.in {
+    animation: bubbleEmergeMobile 0.65s var(--ease-lux) var(--reveal-delay, 0s) both;
   }
 
-  .sub-card.floating {
-    opacity: 1;
-    animation: none;
+  .sub-slot.settled {
     transform: none;
   }
 
+  .sub-slot.floating .sub-float {
+    animation: none;
+  }
+
+  .sub-card {
+    padding: 12px 10px;
+  }
+
   .sub-card:hover, .sub-card.selected {
-    transform: translateY(-4px) scale(1.05);
+    transform: translate3d(0, -4px, 0) scale(1.05);
   }
 
   @keyframes bubbleEmergeMobile {
     0% {
-      opacity: 0;
-      filter: blur(8px);
-      transform: translateY(18px) scale(0.65);
+      transform: translate3d(0, 18px, 0) scale(0.65);
     }
     100% {
-      opacity: 1;
-      filter: blur(0px);
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
   }
 
